@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Penjurian Inovasi iIDEX 2027 | UTeM</title>
+  <title>iIDEX 2027 Innovation Judging System | UTeM</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Playfair Display untuk Surat Rasmi -->
+  <!-- Google Fonts: Inter & Playfair Display for Official Letter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
       color: #0F172A;
     }
 
-    /* Gaya Slider & Radio Markah Rubrik */
+    /* Rubric Score Buttons */
     .score-btn {
       transition: all 0.15s ease-in-out;
     }
@@ -54,7 +54,7 @@
       box-shadow: 0 4px 10px rgba(11, 31, 58, 0.25);
     }
 
-    /* Gaya Cetak Surat Lantikan A4 */
+    /* Print Styling for A4 Official Letter of Appointment */
     @media print {
       body * {
         visibility: hidden !important;
@@ -68,7 +68,7 @@
         top: 0 !important;
         width: 100% !important;
         margin: 0 !important;
-        padding: 20mm !important;
+        padding: 18mm !important;
         background: #ffffff !important;
         box-shadow: none !important;
         border: none !important;
@@ -81,21 +81,21 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
 
-  <!-- TOAST / NOTIFIKASI MESEJ (Menggantikan alert()) -->
+  <!-- TOAST NOTIFICATION CONTAINER (Replaces alert()) -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- MODAL UMUM (Untuk Salin ID/Kata Laluan & Pratonton Surat Lantikan) -->
+  <!-- UNIVERSAL MODAL (For Credentials Copy & Appointment Letter Preview) -->
   <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div id="custom-modal-content" class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 my-8">
-      <!-- Kandungan modal diisi secara dinamik -->
+      <!-- Dynamic modal content -->
     </div>
   </div>
 
-  <!-- BAR NAVIGASI UTAMA -->
+  <!-- TOP NAVIGATION BAR -->
   <header class="bg-[#0B1F3A] text-white shadow-lg sticky top-0 z-40 border-b border-amber-500/30 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16 sm:h-20">
-        <!-- Logo & Tajuk Rasmi -->
+        <!-- Logo & Official Title -->
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-[#0B1F3A] font-extrabold text-lg sm:text-xl shadow-md">
             i27
@@ -104,17 +104,17 @@
             <div class="flex items-center gap-2">
               <span class="font-extrabold tracking-tight text-base sm:text-xl text-white">iIDEX 2027</span>
               <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-full">
-                UTeM MELAKA
+                UTeM MALAYSIA
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-300">Sistem Penjurian Inovasi & Pameran Antarabangsa</p>
+            <p class="text-[11px] sm:text-xs text-slate-300">International Innovation & Design Exposition Judging Portal</p>
           </div>
         </div>
 
-        <!-- Status Pengguna & Butang Log Keluar -->
+        <!-- Cloud Sync Status & Logout Button -->
         <div id="nav-user-controls" class="flex items-center gap-2 sm:gap-4">
           <span id="db-status-badge" class="hidden md:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Awan Aktif
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud Live
           </span>
           <div id="logged-in-info" class="hidden items-center gap-3">
             <div class="text-right hidden sm:block">
@@ -123,7 +123,7 @@
             </div>
             <button onclick="logoutUser()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow">
               <i class="fa-solid fa-right-from-bracket"></i>
-              <span>Log Keluar</span>
+              <span>Sign Out</span>
             </button>
           </div>
         </div>
@@ -131,31 +131,31 @@
     </div>
   </header>
 
-  <!-- KANDUNGAN UTAMA -->
+  <!-- MAIN CONTENT AREA -->
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- LOADING OVERLAY AWAL -->
+    <!-- INITIAL LOADING SCREEN -->
     <div id="loading-screen" class="flex flex-col items-center justify-center py-24 text-center">
       <div class="w-14 h-14 border-4 border-amber-500 border-t-[#0B1F3A] rounded-full animate-spin mb-4"></div>
-      <h2 class="text-lg font-bold text-slate-800">Menghubungkan ke Sistem Penjurian iIDEX 2027...</h2>
-      <p class="text-sm text-slate-500 mt-1">Sila tunggu sebentar sementara data disegerakkan.</p>
+      <h2 class="text-lg font-bold text-slate-800">Connecting to iIDEX 2027 Cloud Database...</h2>
+      <p class="text-sm text-slate-500 mt-1">Please wait while real-time records are synchronized.</p>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PAPARAN 1: HALAMAN PENGESAHAN & PENDAFTARAN JURI                       -->
+    <!-- VIEW 1: JURY AUTHENTICATION & REGISTRATION                            -->
     <!-- ===================================================================== -->
     <section id="view-auth" class="hidden">
-      <!-- Banner Pengenalan Rasmi -->
+      <!-- Official Hero Banner -->
       <div class="bg-gradient-to-r from-[#0B1F3A] via-[#163A6B] to-[#0B1F3A] rounded-2xl p-6 sm:p-8 text-white shadow-xl mb-8 border border-amber-500/20 relative overflow-hidden">
         <div class="relative z-10 max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold mb-3">
-            <i class="fa-solid fa-award"></i> Portal Rasmi Panel Penilai & Ketua Juri
+            <i class="fa-solid fa-award"></i> Official Jury & Chief Judge Portal
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
-            Selamat Datang ke Sistem Penjurian iIDEX 2027
+            Welcome to iIDEX 2027 Innovation Judging System
           </h1>
           <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-            Universiti Teknikal Malaysia Melaka (UTeM). Sila daftar sebagai panel penilai baharu untuk mendapatkan ID Juri rasmi (<span class="font-mono text-amber-300 font-bold">JF</span> / <span class="font-mono text-amber-300 font-bold">JO</span>) atau log masuk menggunakan akaun yang telah didaftarkan.
+            Hosted by Universiti Teknikal Malaysia Melaka (UTeM). Register as an evaluation panelist to receive your official Jury ID (<span class="font-mono text-amber-300 font-bold">JFx</span> / <span class="font-mono text-amber-300 font-bold">JOx</span>) and auto-generated password, or sign in with your registered credentials.
           </p>
         </div>
         <div class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 opacity-15 text-9xl">
@@ -163,145 +163,145 @@
         </div>
       </div>
 
-      <!-- Kad Tab Pengesahan -->
+      <!-- Authentication Card -->
       <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-        <!-- Tab Navigasi -->
+        <!-- Navigation Tabs -->
         <div class="grid grid-cols-3 border-b border-slate-200 bg-slate-50">
           <button onclick="switchAuthTab('login')" id="tab-btn-login" class="auth-tab-btn py-3.5 px-2 sm:px-4 text-xs sm:text-sm font-bold text-[#0B1F3A] border-b-2 border-amber-500 bg-white flex items-center justify-center gap-2 transition">
             <i class="fa-solid fa-right-to-bracket text-amber-600"></i>
-            <span>Log Masuk Juri</span>
+            <span>Jury Sign In</span>
           </button>
           <button onclick="switchAuthTab('register')" id="tab-btn-register" class="auth-tab-btn py-3.5 px-2 sm:px-4 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-2 transition">
             <i class="fa-solid fa-user-plus text-amber-600"></i>
-            <span>Pendaftaran Juri</span>
+            <span>Jury Registration</span>
           </button>
           <button onclick="switchAuthTab('admin')" id="tab-btn-admin" class="auth-tab-btn py-3.5 px-2 sm:px-4 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-2 transition">
             <i class="fa-solid fa-user-shield text-amber-600"></i>
-            <span>Ketua Juri / Admin</span>
+            <span>Chief Judge / Admin</span>
           </button>
         </div>
 
-        <!-- TAB 1A: LOG MASUK JURI -->
+        <!-- TAB 1A: JURY LOGIN -->
         <div id="auth-panel-login" class="p-6 sm:p-8">
           <div class="mb-6">
-            <h2 class="text-xl font-bold text-slate-900">Log Masuk Panel Penilai</h2>
-            <p class="text-sm text-slate-500">Masukkan alamat emel dan kata laluan yang dijana semasa pendaftaran.</p>
+            <h2 class="text-xl font-bold text-slate-900">Panel Evaluator Sign In</h2>
+            <p class="text-sm text-slate-500">Enter the registered email address and password generated during registration.</p>
           </div>
 
           <form id="form-jury-login" onsubmit="handleJuryLogin(event)" class="space-y-4">
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Alamat Emel Berdaftar</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Registered Email Address</label>
               <div class="relative">
                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-envelope"></i></span>
-                <input type="email" id="login-email" required placeholder="contoh: dr.ahmad@utem.edu.my" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm" />
+                <input type="email" id="login-email" required placeholder="e.g., dr.ahmad@utem.edu.my" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm" />
               </div>
             </div>
 
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Kata Laluan</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
               <div class="relative">
                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
-                <input type="password" id="login-password" required placeholder="Masukkan kata laluan juri" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm" />
+                <input type="password" id="login-password" required placeholder="Enter your jury password" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm" />
               </div>
             </div>
 
             <button type="submit" class="w-full py-3 px-4 rounded-xl bg-[#0B1F3A] hover:bg-[#163A6B] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-arrow-right-to-bracket"></i>
-              <span>Log Masuk ke Portal Penjurian</span>
+              <span>Sign In to Judging Portal</span>
             </button>
           </form>
 
-          <!-- Akses Pantas Demo Juri -->
+          <!-- Quick Demo Access Buttons -->
           <div class="mt-6 pt-5 border-t border-slate-100">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Akses Pantas Akaun Demo (Untuk Pengujian):</p>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Quick Demo Jury Accounts (For Testing):</p>
             <div id="demo-jury-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <!-- Diisi secara automatik dari data juri sedia ada -->
+              <!-- Populated dynamically -->
             </div>
           </div>
         </div>
 
-        <!-- TAB 1B: PENDAFTARAN JURI BAHARU -->
+        <!-- TAB 1B: JURY REGISTRATION -->
         <div id="auth-panel-register" class="p-6 sm:p-8 hidden">
           <div class="mb-6">
-            <h2 class="text-xl font-bold text-slate-900">Pendaftaran Panel Penilai iIDEX 2027</h2>
-            <p class="text-sm text-slate-500">Lengkapkan maklumat berikut. Sistem akan menjana <span class="font-semibold text-slate-800">ID Juri (JFx / JOx)</span> dan <span class="font-semibold text-slate-800">Kata Laluan</span> secara automatik.</p>
+            <h2 class="text-xl font-bold text-slate-900">iIDEX 2027 Jury Registration</h2>
+            <p class="text-sm text-slate-500">Complete the form below. The system will automatically generate your sequential <span class="font-semibold text-slate-800">Jury ID (JFx / JOx)</span> and <span class="font-semibold text-slate-800">Password</span>.</p>
           </div>
 
           <form id="form-jury-register" onsubmit="handleJuryRegister(event)" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Nama Penuh -->
+              <!-- Full Name -->
               <div class="sm:col-span-2">
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Penuh (Beserta Gelaran) <span class="text-rose-500">*</span></label>
-                <input type="text" id="reg-name" required placeholder="Cth: Prof. Madya Ts. Dr. Nurul Aina binti Zulkifli" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name (Including Title) <span class="text-rose-500">*</span></label>
+                <input type="text" id="reg-name" required placeholder="e.g., Assoc. Prof. Ts. Dr. Nurul Aina Zulkifli" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
               </div>
 
-              <!-- Kategori Institusi -->
+              <!-- Organization Category -->
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Jenis Organisasi / Institusi <span class="text-rose-500">*</span></label>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Affiliation Type <span class="text-rose-500">*</span></label>
                 <select id="reg-inst-type" onchange="toggleUtemFacultyField()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm bg-white">
-                  <option value="UTeM">Staf Akademik / Penyelidik UTeM</option>
-                  <option value="Luar">Institusi Luar / Universiti Awam / Industri</option>
+                  <option value="UTeM">UTeM Academic Staff / Researcher</option>
+                  <option value="External">External University / Industry / International</option>
                 </select>
               </div>
 
-              <!-- Nama Institusi -->
+              <!-- Institution Name -->
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Institusi / Syarikat <span class="text-rose-500">*</span></label>
-                <input type="text" id="reg-institution" required value="Universiti Teknikal Malaysia Melaka (UTeM)" placeholder="Nama penuh universiti atau organisasi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Institution / Organization Name <span class="text-rose-500">*</span></label>
+                <input type="text" id="reg-institution" required value="Universiti Teknikal Malaysia Melaka (UTeM)" placeholder="Full university or company name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
               </div>
 
-              <!-- Ruangan Khas Fakulti (Wajib jika staf UTeM) -->
+              <!-- Conditional UTeM Faculty Field -->
               <div id="utem-faculty-wrapper" class="sm:col-span-2 bg-amber-50/80 border border-amber-200 rounded-xl p-3.5">
                 <label class="block text-sm font-bold text-amber-900 mb-1">
-                  <i class="fa-solid fa-building-columns mr-1"></i> Fakulti di UTeM (Wajib bagi Staf UTeM) <span class="text-rose-500">*</span>
+                  <i class="fa-solid fa-building-columns mr-1"></i> UTeM Faculty (Required for UTeM Staff) <span class="text-rose-500">*</span>
                 </label>
                 <select id="reg-faculty" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm bg-white">
-                  <option value="">-- Sila Pilih Fakulti UTeM --</option>
-                  <option value="FTKEK - Fakulti Teknologi dan Kejuruteraan Elektronik dan Komputer">FTKEK - Fakulti Teknologi dan Kejuruteraan Elektronik dan Komputer</option>
-                  <option value="FTKE - Fakulti Teknologi dan Kejuruteraan Elektrik">FTKE - Fakulti Teknologi dan Kejuruteraan Elektrik</option>
-                  <option value="FTKM - Fakulti Teknologi dan Kejuruteraan Mekanikal">FTKM - Fakulti Teknologi dan Kejuruteraan Mekanikal</option>
-                  <option value="FTKIP - Fakulti Teknologi dan Kejuruteraan Industri dan Pembuatan">FTKIP - Fakulti Teknologi dan Kejuruteraan Industri dan Pembuatan</option>
-                  <option value="FTMK - Fakulti Teknologi Maklumat dan Komunikasi">FTMK - Fakulti Teknologi Maklumat dan Komunikasi</option>
-                  <option value="FPTT - Fakulti Pengurusan Teknologi dan Teknousahawanan">FPTT - Fakulti Pengurusan Teknologi dan Teknousahawanan</option>
-                  <option value="Pusat Kecemerlangan / Pejabat Penyelidikan">Pusat Kecemerlangan / Pejabat Penyelidikan (CRIM)</option>
+                  <option value="">-- Please Select UTeM Faculty --</option>
+                  <option value="FTKEK - Faculty of Electronics and Computer Technology and Engineering">FTKEK - Faculty of Electronics and Computer Technology and Engineering</option>
+                  <option value="FTKE - Faculty of Electrical Technology and Engineering">FTKE - Faculty of Electrical Technology and Engineering</option>
+                  <option value="FTKM - Faculty of Mechanical Technology and Engineering">FTKM - Faculty of Mechanical Technology and Engineering</option>
+                  <option value="FTKIP - Faculty of Industrial and Manufacturing Technology and Engineering">FTKIP - Faculty of Industrial and Manufacturing Technology and Engineering</option>
+                  <option value="FTMK - Faculty of Information and Communication Technology">FTMK - Faculty of Information and Communication Technology</option>
+                  <option value="FPTT - Faculty of Technology Management and Technopreneurship">FPTT - Faculty of Technology Management and Technopreneurship</option>
+                  <option value="CRIM / Centre of Excellence">CRIM / Centre of Excellence</option>
                 </select>
               </div>
 
-              <!-- Nama Jabatan -->
+              <!-- Department Name -->
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Jabatan / Bahagian <span class="text-rose-500">*</span></label>
-                <input type="text" id="reg-department" required placeholder="Cth: Jabatan Kejuruteraan Mekatronik" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Department / Division <span class="text-rose-500">*</span></label>
+                <input type="text" id="reg-department" required placeholder="e.g., Department of Mechatronics Engineering" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
               </div>
 
-              <!-- Bidang Kepakaran -->
+              <!-- Area of Expertise -->
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Bidang Kepakaran (Expertise) <span class="text-rose-500">*</span></label>
-                <input type="text" id="reg-expertise" required placeholder="Cth: AI, IoT, Automasi Industri, Bahan Termaju" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Area of Expertise <span class="text-rose-500">*</span></label>
+                <input type="text" id="reg-expertise" required placeholder="e.g., AI, IoT, Industrial Automation, Advanced Materials" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
               </div>
 
-              <!-- Emel -->
+              <!-- Email -->
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">Alamat Emel Rasmi <span class="text-rose-500">*</span></label>
-                <input type="email" id="reg-email" required placeholder="nama@domain.edu.my" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Official Email Address <span class="text-rose-500">*</span></label>
+                <input type="email" id="reg-email" required placeholder="name@institution.edu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
               </div>
 
-              <!-- No. Telefon -->
+              <!-- Phone Number -->
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1">No. Telefon (WhatsApp) <span class="text-rose-500">*</span></label>
-                <input type="tel" id="reg-phone" required placeholder="Cth: 012-3456789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Phone Number (WhatsApp) <span class="text-rose-500">*</span></label>
+                <input type="tel" id="reg-phone" required placeholder="e.g., +6012-3456789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
               </div>
 
-              <!-- Mod Penilaian -->
+              <!-- Evaluation Mode -->
               <div class="sm:col-span-2">
-                <label class="block text-sm font-semibold text-slate-700 mb-2">Mod Penilaian Pilihan <span class="text-rose-500">*</span></label>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Evaluation Mode <span class="text-rose-500">*</span></label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3.5 flex items-start gap-3 hover:border-amber-400 transition has-[:checked]:border-[#0B1F3A] has-[:checked]:bg-slate-50">
                     <input type="radio" name="reg-mode" value="F2F" checked class="mt-1 accent-[#0B1F3A]" />
                     <div>
                       <div class="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-people-arrows text-amber-600"></i> Bersemuka (F2F)
+                        <i class="fa-solid fa-people-arrows text-amber-600"></i> Face-to-Face (F2F)
                       </div>
-                      <p class="text-xs text-slate-500 mt-0.5">Penilaian fizikal di tapak pameran UTeM. Kod ID: <span class="font-mono font-bold text-[#0B1F3A]">JFx</span></p>
+                      <p class="text-xs text-slate-500 mt-0.5">Physical booth judging at UTeM venue. Assigned ID: <span class="font-mono font-bold text-[#0B1F3A]">JFx</span></p>
                     </div>
                   </label>
 
@@ -309,9 +309,9 @@
                     <input type="radio" name="reg-mode" value="Online" class="mt-1 accent-[#0B1F3A]" />
                     <div>
                       <div class="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-laptop-file text-sky-600"></i> Dalam Talian (Online)
+                        <i class="fa-solid fa-laptop-file text-sky-600"></i> Online Judging
                       </div>
-                      <p class="text-xs text-slate-500 mt-0.5">Penilaian secara maya / sidang video. Kod ID: <span class="font-mono font-bold text-sky-700">JOx</span></p>
+                      <p class="text-xs text-slate-500 mt-0.5">Virtual / video conference evaluation. Assigned ID: <span class="font-mono font-bold text-sky-700">JOx</span></p>
                     </div>
                   </label>
                 </div>
@@ -320,36 +320,44 @@
 
             <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 mt-2">
               <i class="fa-solid fa-id-card"></i>
-              <span>Daftar & Jana ID Juri + Kata Laluan</span>
+              <span>Register & Generate Jury ID + Password</span>
             </button>
           </form>
         </div>
 
-        <!-- TAB 1C: LOG MASUK KETUA JURI / ADMIN -->
+        <!-- TAB 1C: CHIEF JUDGE / ADMIN LOGIN -->
         <div id="auth-panel-admin" class="p-6 sm:p-8 hidden">
           <div class="mb-6">
-            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-amber-100 text-amber-800 rounded-lg mb-2">Akses Terhad Urus Setia & Ketua Juri</span>
-            <h2 class="text-xl font-bold text-slate-900">Panel Kawalan Ketua Juri iIDEX 2027</h2>
-            <p class="text-sm text-slate-500">Urus pemetaan peserta, kawalan paparan markah, templat surat lantikan, dan analisis keseluruhan.</p>
+            <span class="inline-block px-2.5 py-1 text-xs font-bold bg-amber-100 text-amber-800 rounded-lg mb-2">Restricted Access: Chief Judge & Secretariat</span>
+            <h2 class="text-xl font-bold text-slate-900">Chief Judge Control Dashboard</h2>
+            <p class="text-sm text-slate-500">Manage participant-to-jury mapping, score visibility controls, appointment letter templates, and overall analytics.</p>
           </div>
 
           <form onsubmit="handleAdminLogin(event)" class="space-y-4">
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1">Kata Laluan Ketua Juri / Admin</label>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Chief Judge / Admin Email</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-user-shield"></i></span>
+                <input type="email" id="admin-email" value="admin@utem.edu.my" required placeholder="admin@utem.edu.my" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Admin Password</label>
               <div class="relative">
                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-key"></i></span>
-                <input type="password" id="admin-password" required placeholder="Masukkan kata laluan admin (lalai: admin2027)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
+                <input type="password" id="admin-password" required placeholder="Enter admin password (default: admin2027)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm" />
               </div>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
               <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-[#0B1F3A] hover:bg-[#163A6B] text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
                 <i class="fa-solid fa-shield-halved"></i>
-                <span>Log Masuk Ketua Juri</span>
+                <span>Sign In as Chief Judge</span>
               </button>
               <button type="button" onclick="quickDemoAdminLogin()" class="py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm border border-amber-300 transition flex items-center justify-center gap-2">
                 <i class="fa-solid fa-bolt"></i>
-                <span>Demo Ketua Juri</span>
+                <span>Quick Admin Demo</span>
               </button>
             </div>
           </form>
@@ -358,32 +366,32 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PAPARAN 2: DASHBOARD JURI & BORANG RUBRIK PENJURIAN                   -->
+    <!-- VIEW 2: JURY DASHBOARD & OFFICIAL RUBRIC EVALUATION FORM              -->
     <!-- ===================================================================== -->
     <section id="view-jury" class="hidden space-y-6">
-      <!-- Kad Profil Juri & Status Kemajuan -->
+      <!-- Jury Profile & Completion Progress Header -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex items-start sm:items-center gap-4">
             <div id="jury-badge-id" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#0B1F3A] text-amber-400 flex flex-col items-center justify-center font-extrabold shadow-md shrink-0">
-              <span class="text-[10px] uppercase tracking-wider text-slate-300">ID JURI</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-300">JURY ID</span>
               <span id="jury-display-id" class="text-lg sm:text-xl leading-none mt-0.5">JF1</span>
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <h1 id="jury-display-name" class="text-lg sm:text-xl font-extrabold text-slate-900">Nama Juri</h1>
+                <h1 id="jury-display-name" class="text-lg sm:text-xl font-extrabold text-slate-900">Jury Name</h1>
                 <span id="jury-display-mode" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">F2F</span>
               </div>
-              <p id="jury-display-inst" class="text-xs sm:text-sm text-slate-600 mt-0.5">Institusi & Fakulti</p>
-              <p id="jury-display-exp" class="text-xs text-slate-500 mt-0.5">Kepakaran: -</p>
+              <p id="jury-display-inst" class="text-xs sm:text-sm text-slate-600 mt-0.5">Institution & Faculty</p>
+              <p id="jury-display-exp" class="text-xs text-slate-500 mt-0.5">Expertise: -</p>
             </div>
           </div>
 
-          <!-- Butang Surat Lantikan Automatik -->
+          <!-- Auto-Generated Letter of Appointment Control -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
             <div class="text-xs">
-              <p class="font-bold text-slate-800">Status Penilaian Tugasan</p>
-              <p id="jury-progress-text" class="text-slate-600 mt-0.5">0 daripada 0 projek selesai dinilai</p>
+              <p class="font-bold text-slate-800">Evaluation Assignment Progress</p>
+              <p id="jury-progress-text" class="text-slate-600 mt-0.5">0 of 0 assigned projects evaluated</p>
             </div>
             <button id="btn-generate-letter" onclick="openAppointmentLetterModal()" disabled class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed bg-slate-300 text-slate-600">
               <i class="fa-solid fa-file-signature"></i>
@@ -393,113 +401,113 @@
         </div>
       </div>
 
-      <!-- Susun Atur 2 Kolum: Senarai Projek Ditugaskan (Kiri) & Borang Rubrik (Kanan) -->
+      <!-- 2-Column Layout: Assigned Projects (Left) & Official Rubric Form (Right) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- KOLUM KIRI: SENARAI PROJEK / PESERTA DITUGASKAN -->
+        <!-- LEFT COLUMN: ASSIGNED PROJECTS / PARTICIPANTS -->
         <div class="lg:col-span-4 space-y-4">
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
             <div class="flex items-center justify-between mb-3">
               <h2 class="font-bold text-slate-900 flex items-center gap-2">
                 <i class="fa-solid fa-list-check text-amber-600"></i>
-                <span>Projek Ditugaskan</span>
+                <span>Assigned Projects</span>
               </h2>
               <span id="assigned-count-pill" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-slate-100 text-slate-700">0</span>
             </div>
-            <p class="text-xs text-slate-500 mb-4">Pilih projek di bawah atau masukkan Project ID pada borang rubrik untuk mula menilai.</p>
+            <p class="text-xs text-slate-500 mb-4">Select an assigned project below or enter a Project ID directly on the rubric form to begin evaluation.</p>
 
             <div id="assigned-projects-list" class="space-y-2.5">
-              <!-- Senarai kad projek diisi secara dinamik -->
+              <!-- Populated dynamically -->
             </div>
           </div>
 
-          <!-- Panduan Pingat Rasmi iIDEX -->
+          <!-- Official iIDEX Medal Award Scale -->
           <div class="bg-[#0B1F3A] text-white rounded-2xl p-5 shadow-sm">
             <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-medal"></i> Skala Anugerah iIDEX 2027
+              <i class="fa-solid fa-medal"></i> Official iIDEX 2027 Award Scale
             </h3>
             <div class="space-y-2 text-xs">
               <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg bg-white/10">
                 <span class="font-semibold text-amber-300"><i class="fa-solid fa-award mr-1.5"></i> Gold Medal</span>
-                <span class="font-mono font-bold">80 – 100 Markah</span>
+                <span class="font-mono font-bold">80 – 100 Marks</span>
               </div>
               <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg bg-white/10">
                 <span class="font-semibold text-slate-200"><i class="fa-solid fa-award mr-1.5"></i> Silver Medal</span>
-                <span class="font-mono font-bold">70 – 79 Markah</span>
+                <span class="font-mono font-bold">70 – 79 Marks</span>
               </div>
               <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg bg-white/10">
                 <span class="font-semibold text-orange-300"><i class="fa-solid fa-award mr-1.5"></i> Bronze Medal</span>
-                <span class="font-mono font-bold">60 – 69 Markah</span>
+                <span class="font-mono font-bold">60 – 69 Marks</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- KOLUM KANAN: BORANG RUBRIK PENJURIAN RASMI (100 MARKAH) -->
+        <!-- RIGHT COLUMN: OFFICIAL JUDGING RUBRIC FORM (100 MARKS) -->
         <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="bg-slate-50 border-b border-slate-200 p-5 sm:p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Borang Penilaian Rasmi iIDEX 2027</span>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Rubrik Pemarkahan Inovasi (100 Markah)</h2>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Official Evaluation Sheet • iIDEX 2027</span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Innovation Judging Rubric (100 Marks)</h2>
               </div>
               <div id="rubric-live-score-box" class="px-4 py-2 rounded-xl bg-[#0B1F3A] text-white text-right">
-                <span class="text-[10px] uppercase tracking-wider text-slate-300 block">Jumlah Semasa</span>
+                <span class="text-[10px] uppercase tracking-wider text-slate-300 block">Current Score</span>
                 <span id="live-total-score" class="text-xl font-extrabold text-amber-400">0</span>
                 <span class="text-xs text-slate-300">/ 100</span>
               </div>
             </div>
 
-            <!-- Pilihan / Input Project ID sebelum menilai -->
+            <!-- Project ID Selection / Entry Before Scoring -->
             <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Project ID (Dari Senarai Tugasan) <span class="text-rose-500">*</span></label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Select Project ID (Assigned List) <span class="text-rose-500">*</span></label>
                 <select id="eval-project-select" onchange="onSelectProjectDropdown(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
-                  <option value="">-- Sila Pilih Projek / Peserta --</option>
+                  <option value="">-- Please Select Project / Participant --</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Atau Masukkan Project ID Secara Terus <span class="text-rose-500">*</span></label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Or Enter Project ID / Participant ID <span class="text-rose-500">*</span></label>
                 <div class="flex gap-2">
-                  <input type="text" id="eval-project-input" oninput="onInputProjectId(this.value)" placeholder="Cth: IIDEX-001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:ring-2 focus:ring-amber-500 outline-none" />
+                  <input type="text" id="eval-project-input" oninput="onInputProjectId(this.value)" placeholder="e.g., IIDEX-001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:ring-2 focus:ring-amber-500 outline-none" />
                 </div>
               </div>
             </div>
 
-            <!-- Paparan Maklumat Projek Terpilih -->
+            <!-- Selected Project Details Banner -->
             <div id="selected-project-banner" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="font-mono font-bold text-[#0B1F3A] bg-amber-200/70 px-2 py-0.5 rounded" id="sel-proj-id">IIDEX-001</span>
-                  <span class="font-bold text-slate-900 ml-1.5" id="sel-proj-title">Tajuk Inovasi</span>
+                  <span class="font-bold text-slate-900 ml-1.5" id="sel-proj-title">Innovation Title</span>
                 </div>
-                <span id="sel-proj-status" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Belum Dinilai</span>
+                <span id="sel-proj-status" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Pending Evaluation</span>
               </div>
-              <p class="text-slate-600 mt-1 text-xs">Ketua Kumpulan: <span id="sel-proj-leader" class="font-semibold text-slate-800">-</span> | Kategori: <span id="sel-proj-cat" class="font-semibold text-slate-800">-</span></p>
+              <p class="text-slate-600 mt-1 text-xs">Team Leader: <span id="sel-proj-leader" class="font-semibold text-slate-800">-</span> | Category: <span id="sel-proj-cat" class="font-semibold text-slate-800">-</span></p>
             </div>
           </div>
 
-          <!-- Senarai 10 Item Rubrik Pemarkahan -->
+          <!-- 10 Rubric Evaluation Criteria -->
           <form id="form-rubric-evaluation" onsubmit="handleSubmitEvaluation(event)" class="p-5 sm:p-6 space-y-6">
             <div id="rubric-items-container" class="space-y-6">
-              <!-- Dijana secara automatik daripada struktur rubrik rasmi iIDEX -->
+              <!-- Generated dynamically from official rubric -->
             </div>
 
-            <!-- Ulasan Tambahan Juri -->
+            <!-- Additional Jury Comments -->
             <div class="pt-4 border-t border-slate-200">
-              <label class="block text-sm font-bold text-slate-800 mb-1">Ulasan / Cadangan Penambahbaikan Juri (Pilihan)</label>
-              <textarea id="eval-remarks" rows="2" placeholder="Masukkan komen membina untuk peserta..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Jury Remarks / Constructive Feedback (Optional)</label>
+              <textarea id="eval-remarks" rows="2" placeholder="Enter constructive feedback or recommendations for the participant..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
             </div>
 
-            <!-- Butang Hantar Markah -->
+            <!-- Submit Button -->
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
               <div id="submission-visibility-note" class="text-xs text-slate-500 flex items-center gap-2">
                 <i class="fa-solid fa-circle-info text-amber-600"></i>
-                <span>Sila pastikan semua 10 kriteria telah diberi markah (1–10) sebelum menghantar.</span>
+                <span>Please ensure all 10 criteria are scored (1–10) before submitting.</span>
               </div>
               <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#0B1F3A] hover:bg-[#163A6B] text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
                 <i class="fa-solid fa-paper-plane"></i>
-                <span>Hantar Markah Penilaian</span>
+                <span>Submit Evaluation Marks</span>
               </button>
             </div>
           </form>
@@ -508,148 +516,148 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PAPARAN 3: PANEL KETUA JURI / ADMIN (CHIEF JURY DASHBOARD)            -->
+    <!-- VIEW 3: CHIEF JUDGE / ADMIN DASHBOARD                                 -->
     <!-- ===================================================================== -->
     <section id="view-admin" class="hidden space-y-6">
-      <!-- Bar Atas Ketua Juri & Statistik Ringkas -->
+      <!-- Chief Judge Top Banner & Quick Stats -->
       <div class="bg-gradient-to-r from-[#0B1F3A] to-[#163A6B] text-white rounded-2xl p-6 shadow-lg">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-              <i class="fa-solid fa-crown mr-1"></i> Dashboard Ketua Juri & Urus Setia
+              <i class="fa-solid fa-crown mr-1"></i> Chief Judge & Secretariat Control Center
             </span>
-            <h1 class="text-xl sm:text-2xl font-extrabold mt-2">Pengurusan Penjurian iIDEX 2027</h1>
-            <p class="text-xs sm:text-sm text-slate-300">Pemetaan peserta, kawalan paparan markah, integrasi Teams Sheet & analisis keputusan.</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold mt-2">iIDEX 2027 Judging Management</h1>
+            <p class="text-xs sm:text-sm text-slate-300">Participant mapping, score visibility controls, Microsoft Teams Sheet sync & analytics.</p>
           </div>
 
-          <!-- Statistik Ringkas -->
+          <!-- Summary Stats -->
           <div class="grid grid-cols-3 gap-3 text-center">
             <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-2.5 border border-white/10">
               <span id="stat-total-juries" class="block text-xl sm:text-2xl font-extrabold text-amber-400">0</span>
-              <span class="text-[11px] text-slate-200">Panel Juri</span>
+              <span class="text-[11px] text-slate-200">Registered Juries</span>
             </div>
             <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-2.5 border border-white/10">
               <span id="stat-total-projects" class="block text-xl sm:text-2xl font-extrabold text-sky-300">0</span>
-              <span class="text-[11px] text-slate-200">Produk Inovasi</span>
+              <span class="text-[11px] text-slate-200">Innovation Products</span>
             </div>
             <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-2.5 border border-white/10">
               <span id="stat-total-evals" class="block text-xl sm:text-2xl font-extrabold text-emerald-300">0</span>
-              <span class="text-[11px] text-slate-200">Penilaian Selesai</span>
+              <span class="text-[11px] text-slate-200">Submitted Scores</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Navigasi Sub-Tab Ketua Juri -->
+      <!-- Chief Judge Sub-Navigation Tabs -->
       <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl shadow-sm border border-slate-200">
         <button onclick="switchAdminTab('analysis')" id="admin-tab-analysis" class="admin-subtab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0B1F3A] text-white transition flex items-center gap-2">
           <i class="fa-solid fa-chart-column"></i>
-          <span>Analisis Markah & Penapis</span>
+          <span>Score Analytics & Filters</span>
         </button>
         <button onclick="switchAdminTab('mapping')" id="admin-tab-mapping" class="admin-subtab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
           <i class="fa-solid fa-diagram-project"></i>
-          <span>Pemetaan Peserta & Juri</span>
+          <span>Participant & Jury Mapping</span>
         </button>
         <button onclick="switchAdminTab('juries')" id="admin-tab-juries" class="admin-subtab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
           <i class="fa-solid fa-users-rectangle"></i>
-          <span>Senarai Juri & Teams Sheet</span>
+          <span>Jury Directory & Teams Sheet</span>
         </button>
         <button onclick="switchAdminTab('settings')" id="admin-tab-settings" class="admin-subtab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-2">
           <i class="fa-solid fa-sliders"></i>
-          <span>Tetapan Markah & Surat Lantikan</span>
+          <span>Score Visibility & Appointment Letter</span>
         </button>
       </div>
 
-      <!-- SUB-TAB A: ANALISIS MARKAH & PENAPIS -->
+      <!-- SUB-TAB A: SCORE ANALYTICS & FILTERS -->
       <div id="admin-panel-analysis" class="space-y-6">
-        <!-- Bar Kawalan Penapis & Eksport -->
+        <!-- Filter & Export Toolbar -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Analisis Markah Keseluruhan & Purata Produk</h2>
-              <p class="text-xs text-slate-500">Tapis markah mengikut produk, panel juri, mod penilaian, atau kategori pingat.</p>
+              <h2 class="text-lg font-bold text-slate-900">Overall Score Analysis & Product Averages</h2>
+              <p class="text-xs text-slate-500">Filter marks by product, jury panelist, evaluation mode, or medal classification.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="exportEvaluationsCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-2 shadow-sm">
                 <i class="fa-solid fa-file-excel"></i>
-                <span>Muat Turun CSV (Teams Sheet)</span>
+                <span>Export All Marks (CSV)</span>
               </button>
               <a id="quick-teams-link-btn" href="https://teams.microsoft.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center gap-2 shadow-sm">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>Buka Teams Sheet</span>
+                <span>Open Teams Sheet</span>
               </a>
             </div>
           </div>
 
-          <!-- Penapis (Filters) -->
+          <!-- Filter Controls -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Tapis Projek / Peserta</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Filter by Project / Participant</label>
               <select id="filter-project" onchange="renderAnalysisTables()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
-                <option value="ALL">Semua Projek</option>
+                <option value="ALL">All Projects</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Tapis Panel Juri</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Filter by Jury Panelist</label>
               <select id="filter-jury" onchange="renderAnalysisTables()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
-                <option value="ALL">Semua Juri</option>
+                <option value="ALL">All Juries</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Tapis Mod Penilaian</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Filter by Evaluation Mode</label>
               <select id="filter-mode" onchange="renderAnalysisTables()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
-                <option value="ALL">Semua Mod (F2F & Online)</option>
-                <option value="F2F">F2F (Bersemuka)</option>
-                <option value="Online">Online (Dalam Talian)</option>
+                <option value="ALL">All Modes (F2F & Online)</option>
+                <option value="F2F">Face-to-Face (F2F)</option>
+                <option value="Online">Online Judging</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Tapis Kategori Pingat</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Filter by Medal Tier</label>
               <select id="filter-medal" onchange="renderAnalysisTables()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
-                <option value="ALL">Semua Kategori Pingat</option>
+                <option value="ALL">All Medal Tiers</option>
                 <option value="Gold Medal">Gold Medal (80 - 100)</option>
                 <option value="Silver Medal">Silver Medal (70 - 79)</option>
                 <option value="Bronze Medal">Bronze Medal (60 - 69)</option>
-                <option value="Sijil Penyertaan">Sijil Penyertaan (&lt; 60)</option>
+                <option value="Participation">Participation (&lt; 60)</option>
               </select>
             </div>
           </div>
         </div>
 
-        <!-- Ringkasan Purata Markah Mengikut Produk -->
+        <!-- Average Score Summary by Product -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
             <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
               <i class="fa-solid fa-ranking-star text-amber-600"></i>
-              <span>Ringkasan Purata Markah Mengikut Produk Inovasi</span>
+              <span>Product Average Score Summary</span>
             </h3>
-            <span class="text-xs text-slate-500">Dikira secara automatik daripada semua juri yang menilai produk</span>
+            <span class="text-xs text-slate-500">Automatically averaged across all evaluating juries</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
                   <th class="py-3 px-4 font-bold">Project ID</th>
-                  <th class="py-3 px-4 font-bold">Tajuk Inovasi & Ketua</th>
-                  <th class="py-3 px-4 font-bold">Mod</th>
-                  <th class="py-3 px-4 font-bold text-center">Bil. Juri Menilai</th>
-                  <th class="py-3 px-4 font-bold text-center">Purata Markah</th>
-                  <th class="py-3 px-4 font-bold text-center">Cadangan Pingat</th>
+                  <th class="py-3 px-4 font-bold">Innovation Title & Team Leader</th>
+                  <th class="py-3 px-4 font-bold">Mode</th>
+                  <th class="py-3 px-4 font-bold text-center">Juries Evaluated</th>
+                  <th class="py-3 px-4 font-bold text-center">Average Score</th>
+                  <th class="py-3 px-4 font-bold text-center">Award Classification</th>
                 </tr>
               </thead>
               <tbody id="table-product-summary" class="divide-y divide-slate-100">
-                <!-- Diisi secara dinamik -->
+                <!-- Populated dynamically -->
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Jadual Terperinci Setiap Penilaian Juri -->
+        <!-- Detailed Individual Jury Evaluations Table -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="px-5 py-4 bg-slate-50 border-b border-slate-200">
             <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
               <i class="fa-solid fa-table-list text-sky-600"></i>
-              <span>Rekod Terperinci Markah Individu Oleh Panel Juri</span>
+              <span>Individual Jury Evaluation Breakdown</span>
             </h3>
           </div>
           <div class="overflow-x-auto">
@@ -657,128 +665,128 @@
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
                   <th class="py-3 px-4 font-bold">Project ID</th>
-                  <th class="py-3 px-4 font-bold">Tajuk Projek</th>
-                  <th class="py-3 px-4 font-bold">ID & Nama Juri</th>
-                  <th class="py-3 px-4 font-bold">Mod</th>
-                  <th class="py-3 px-4 font-bold text-center">Jumlah Markah</th>
-                  <th class="py-3 px-4 font-bold text-center">Pingat</th>
-                  <th class="py-3 px-4 font-bold">Tarikh Hantar</th>
+                  <th class="py-3 px-4 font-bold">Project Title</th>
+                  <th class="py-3 px-4 font-bold">Jury ID & Name</th>
+                  <th class="py-3 px-4 font-bold">Mode</th>
+                  <th class="py-3 px-4 font-bold text-center">Total Marks</th>
+                  <th class="py-3 px-4 font-bold text-center">Medal</th>
+                  <th class="py-3 px-4 font-bold">Submitted At</th>
                 </tr>
               </thead>
               <tbody id="table-individual-evaluations" class="divide-y divide-slate-100">
-                <!-- Diisi secara dinamik -->
+                <!-- Populated dynamically -->
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- SUB-TAB B: PEMETAAN PESERTA & JURI (DROPDOWN MAPPING) -->
+      <!-- SUB-TAB B: PARTICIPANT & JURY MAPPING -->
       <div id="admin-panel-mapping" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Borang Pemetaan Dropdown Juri -> Peserta -->
+        <!-- Dropdown Mapping Form -->
         <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Agihan Tugas Penilaian</span>
-            <h2 class="text-lg font-extrabold text-slate-900">Pemetaan Peserta Kepada Juri (Dropdown)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Pilih panel juri daripada senarai dropdown, kemudian pilih peserta/produk yang perlu dinilai oleh juri tersebut.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Evaluation Assignment</span>
+            <h2 class="text-lg font-extrabold text-slate-900">Assign Participants to Jury (Dropdown Mapping)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Select a jury panelist from the dropdown, then assign participants/projects to be evaluated by that jury.</p>
           </div>
 
           <div class="space-y-4">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">1. Pilih Panel Juri (Dropdown) <span class="text-rose-500">*</span></label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">1. Select Jury Panelist <span class="text-rose-500">*</span></label>
               <select id="map-jury-select" onchange="loadJuryMappingSelection()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:ring-2 focus:ring-amber-500 outline-none">
-                <option value="">-- Sila Pilih Juri --</option>
+                <option value="">-- Select Jury --</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">2. Tambah Peserta / Produk Melalui Dropdown</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">2. Assign Participant / Product via Dropdown</label>
               <div class="flex gap-2">
                 <select id="map-project-dropdown" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-amber-500 outline-none">
-                  <option value="">-- Pilih Produk Inovasi Untuk Dipetakan --</option>
+                  <option value="">-- Select Innovation Product to Assign --</option>
                 </select>
                 <button type="button" onclick="addProjectToSelectedJury()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shrink-0">
-                  <i class="fa-solid fa-plus mr-1"></i> Tugaskan
+                  <i class="fa-solid fa-plus mr-1"></i> Assign
                 </button>
               </div>
             </div>
 
-            <!-- Senarai Produk Yang Dipetakan Kepada Juri Terpilih -->
+            <!-- Assigned Projects List for Selected Jury -->
             <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
-              <h3 class="text-xs font-bold text-slate-700 uppercase mb-2.5">Senarai Peserta Ditugaskan Kepada Juri Ini:</h3>
+              <h3 class="text-xs font-bold text-slate-700 uppercase mb-2.5">Assigned Participants for Selected Jury:</h3>
               <div id="mapped-projects-tags" class="space-y-2">
-                <p class="text-xs text-slate-400 italic">Sila pilih juri di atas untuk melihat atau mengemas kini senarai tugasan.</p>
+                <p class="text-xs text-slate-400 italic">Select a jury above to view or manage assigned projects.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Tambah Peserta / Produk Inovasi Baharu -->
+        <!-- Register New Innovation Project / Participant -->
         <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Pangkalan Data Produk</span>
-            <h2 class="text-lg font-extrabold text-slate-900">Daftar Peserta / Produk Inovasi Baharu</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Tambah produk inovasi baharu supaya tersedia dalam senarai dropdown pemetaan juri.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Participant Database</span>
+            <h2 class="text-lg font-extrabold text-slate-900">Add New Innovation Project / Participant</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Add new entries so they appear in the jury assignment dropdown list.</p>
           </div>
 
           <form onsubmit="handleAddProject(event)" class="space-y-3.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Project ID <span class="text-rose-500">*</span></label>
-                <input type="text" id="new-proj-id" required placeholder="Cth: IIDEX-006" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:ring-2 focus:ring-amber-500 outline-none" />
+                <input type="text" id="new-proj-id" required placeholder="e.g., IIDEX-006" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:ring-2 focus:ring-amber-500 outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Mod Penyertaan <span class="text-rose-500">*</span></label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Participation Mode <span class="text-rose-500">*</span></label>
                 <select id="new-proj-mode" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                  <option value="F2F">F2F (Bersemuka)</option>
-                  <option value="Online">Online (Dalam Talian)</option>
+                  <option value="F2F">Face-to-Face (F2F)</option>
+                  <option value="Online">Online Judging</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Tajuk Produk / Inovasi <span class="text-rose-500">*</span></label>
-              <input type="text" id="new-proj-title" required placeholder="Cth: Smart Solar IoT Monitoring System" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Innovation / Product Title <span class="text-rose-500">*</span></label>
+              <input type="text" id="new-proj-title" required placeholder="e.g., Smart Solar IoT Monitoring System" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Ketua Kumpulan / Peserta <span class="text-rose-500">*</span></label>
-                <input type="text" id="new-proj-leader" required placeholder="Cth: Ir. Dr. Hafiz bin Roslan" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">Team Leader / Participant Name <span class="text-rose-500">*</span></label>
+                <input type="text" id="new-proj-leader" required placeholder="e.g., Ir. Dr. Hafiz Roslan" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Kategori / Kluster <span class="text-rose-500">*</span></label>
-                <input type="text" id="new-proj-cat" required placeholder="Cth: Kejuruteraan & Teknologi" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">Category / Cluster <span class="text-rose-500">*</span></label>
+                <input type="text" id="new-proj-cat" required placeholder="e.g., Engineering & Green Tech" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
               </div>
             </div>
 
             <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#0B1F3A] hover:bg-[#163A6B] text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-folder-plus"></i>
-              <span>Simpan Produk Inovasi</span>
+              <span>Save Innovation Project</span>
             </button>
           </form>
 
-          <!-- Senarai Ringkas Produk Sedia Ada -->
+          <!-- Registered Projects List -->
           <div class="pt-3 border-t border-slate-100">
-            <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Senarai Produk Berdaftar (<span id="projects-list-count">0</span>)</h3>
+            <h3 class="text-xs font-bold text-slate-700 uppercase mb-2">Registered Projects (<span id="projects-list-count">0</span>)</h3>
             <div id="admin-projects-list" class="max-h-48 overflow-y-auto space-y-1.5 pr-1">
-              <!-- Diisi secara dinamik -->
+              <!-- Populated dynamically -->
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SUB-TAB C: SENARAI JURI & TEAMS SHEET REFERENCE -->
+      <!-- SUB-TAB C: JURY DIRECTORY & TEAMS SHEET REFERENCE -->
       <div id="admin-panel-juries" class="hidden space-y-4">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Direktori Pendaftaran Juri & Rujukan Teams Sheet</h2>
-            <p class="text-xs text-slate-500">Rekod lengkap ID Juri (JF / JO), kata laluan, institusi, fakulti, dan status tugasan untuk rujukan Ketua Juri.</p>
+            <h2 class="text-lg font-bold text-slate-900">Jury Registration Directory & Teams Sheet Reference</h2>
+            <p class="text-xs text-slate-500">Complete master record of generated Jury IDs (JF / JO), passwords, affiliations, faculties, and evaluation progress.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="exportJuriesCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-2">
               <i class="fa-solid fa-file-csv"></i>
-              <span>Eksport Senarai Juri (CSV)</span>
+              <span>Export Jury List (CSV)</span>
             </button>
           </div>
         </div>
@@ -788,37 +796,37 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
-                  <th class="py-3 px-4 font-bold">ID Juri</th>
-                  <th class="py-3 px-4 font-bold">Nama Penuh & Kepakaran</th>
-                  <th class="py-3 px-4 font-bold">Institusi / Fakulti</th>
-                  <th class="py-3 px-4 font-bold">Emel & No. Tel</th>
-                  <th class="py-3 px-4 font-bold">Mod</th>
-                  <th class="py-3 px-4 font-bold">Kata Laluan</th>
-                  <th class="py-3 px-4 font-bold text-center">Kemajuan</th>
+                  <th class="py-3 px-4 font-bold">Jury ID</th>
+                  <th class="py-3 px-4 font-bold">Full Name & Expertise</th>
+                  <th class="py-3 px-4 font-bold">Institution / Faculty</th>
+                  <th class="py-3 px-4 font-bold">Email & Phone</th>
+                  <th class="py-3 px-4 font-bold">Mode</th>
+                  <th class="py-3 px-4 font-bold">Generated Password</th>
+                  <th class="py-3 px-4 font-bold text-center">Progress</th>
                 </tr>
               </thead>
               <tbody id="table-juries-directory" class="divide-y divide-slate-100">
-                <!-- Diisi secara dinamik -->
+                <!-- Populated dynamically -->
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- SUB-TAB D: TETAPAN KAWALAN MARKAH & TEMPLAT SURAT LANTIKAN -->
+      <!-- SUB-TAB D: SCORE VISIBILITY & APPOINTMENT LETTER SETTINGS -->
       <div id="admin-panel-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Kawalan Paparan Markah & Pautan Teams Sheet -->
+        <!-- Score Visibility & Teams Sheet URL -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Kawalan Paparan Markah & Integrasi Teams</h2>
-            <p class="text-xs text-slate-500">Tentukan sama ada jumlah markah boleh dilihat oleh juri selepas penghantaran atau disembunyikan (sulit).</p>
+            <h2 class="text-lg font-extrabold text-slate-900">Score Visibility & Microsoft Teams Integration</h2>
+            <p class="text-xs text-slate-500">Control whether total calculated marks are displayed to juries after submission or kept confidential (Admin/Developer only).</p>
           </div>
 
-          <!-- Suis Kawalan Paparan Markah -->
+          <!-- Score Visibility Toggle -->
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
             <div>
-              <h3 class="text-sm font-bold text-slate-900">Paparan Jumlah Markah Kepada Juri</h3>
-              <p id="visibility-status-desc" class="text-xs text-slate-600 mt-0.5">Semasa: Markah DIPAPARKAN kepada juri selepas butang hantar ditekan.</p>
+              <h3 class="text-sm font-bold text-slate-900">Show Calculated Score to Juries</h3>
+              <p id="visibility-status-desc" class="text-xs text-slate-600 mt-0.5">Current: Scores are VISIBLE to juries upon submission.</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer shrink-0">
               <input type="checkbox" id="toggle-score-visibility" onchange="updateSystemSettings()" class="sr-only peer" checked>
@@ -826,52 +834,52 @@
             </label>
           </div>
 
-          <!-- Pautan Microsoft Teams Sheet -->
+          <!-- Microsoft Teams Sheet Link -->
           <div class="space-y-2">
-            <label class="block text-xs font-bold text-slate-700">Pautan (URL) Microsoft Teams Sheet / Excel Online</label>
+            <label class="block text-xs font-bold text-slate-700">Microsoft Teams Sheet / Excel Online URL</label>
             <div class="flex gap-2">
               <input type="url" id="setting-teams-url" placeholder="https://teams.microsoft.com/..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
               <button type="button" onclick="updateSystemSettings()" class="px-4 py-2.5 rounded-xl bg-[#0B1F3A] text-white text-xs font-bold hover:bg-[#163A6B] transition">
-                Simpan Pautan
+                Save URL
               </button>
             </div>
-            <p class="text-[11px] text-slate-500">Pautan ini digunakan sebagai rujukan pantas Ketua Juri untuk menyemak rekod induk.</p>
+            <p class="text-[11px] text-slate-500">Provides direct one-click access for the Chief Judge to open the master Teams spreadsheet.</p>
           </div>
         </div>
 
-        <!-- Konfigurasi Templat Surat Lantikan & Tandatangan Rasmi -->
+        <!-- Official Letter of Appointment Template & Signature Upload -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Templat Surat Lantikan Rasmi iIDEX 2027</h2>
-            <p class="text-xs text-slate-500">Muat naik imej tandatangan / kepala surat rasmi yang telah ditandatangani. Nama dan ID juri akan dijana secara automatik.</p>
+            <h2 class="text-lg font-extrabold text-slate-900">Official Letter of Appointment Template</h2>
+            <p class="text-xs text-slate-500">Upload the pre-signed official signature image. The jury's name and credentials will automatically populate once all assigned evaluations are submitted.</p>
           </div>
 
           <div class="space-y-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Nombor Rujukan Surat Rasmi</label>
-              <input type="text" id="setting-letter-ref" value="UTeM.CRIM/iIDEX2027/JURI/01" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Official Reference Number</label>
+              <input type="text" id="setting-letter-ref" value="UTeM.CRIM/iIDEX2027/JURY/01" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Nama & Jawatan Penandatangan Rasmi</label>
-              <input type="text" id="setting-letter-signer" value="PROF. DR. ZULKIFLI BIN MOHD ROSLI | Pengerusi Jawatankuasa Penjurian iIDEX 2027, UTeM" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Signatory Name & Designation</label>
+              <input type="text" id="setting-letter-signer" value="PROF. DR. ZULKIFLI BIN MOHD ROSLI | Chairman of Judging Committee, iIDEX 2027, UTeM" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Muat Naik Imej Tandatangan / Cop Rasmi (PNG / JPG)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Upload Pre-Signed Digital Signature (PNG / JPG)</label>
               <input type="file" accept="image/*" onchange="handleSignatureUpload(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-900 hover:file:bg-amber-200 cursor-pointer" />
               <div id="signature-preview-box" class="mt-2 p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-between">
-                <span class="text-xs text-slate-500" id="signature-status-label">Menggunakan Tandatangan Digital Rasmi Lalai</span>
-                <img id="signature-preview-img" src="" alt="Pratonton Tandatangan" class="h-12 object-contain hidden" />
+                <span class="text-xs text-slate-500" id="signature-status-label">Using Default Digital Signature</span>
+                <img id="signature-preview-img" src="" alt="Signature Preview" class="h-12 object-contain hidden" />
               </div>
             </div>
 
             <div class="flex gap-2 pt-2">
               <button type="button" onclick="updateSystemSettings()" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
-                Simpan Tetapan Surat Lantikan
+                Save Letter Settings
               </button>
               <button type="button" onclick="previewAdminLetterTemplate()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition">
-                Pratonton Surat
+                Preview Letter
               </button>
             </div>
           </div>
@@ -881,32 +889,37 @@
 
   </main>
 
-  <!-- FOOTER RASMI -->
+  <!-- OFFICIAL FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-5 mt-12 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>© 2027 Jawatankuasa Induk Penjurian iIDEX 2027 • Universiti Teknikal Malaysia Melaka (UTeM).</p>
-      <p>Hak Cipta Terpelihara • Sistem Penilaian Inovasi Bersepadu</p>
+      <p>© 2027 iIDEX Judging Committee • Universiti Teknikal Malaysia Melaka (UTeM).</p>
+      <p>All Rights Reserved • International Innovation & Design Exposition Judging System</p>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- LOGIK APLIKASI & INTEGRASI FIREBASE FIRESTORE                         -->
+  <!-- APPLICATION LOGIC & GOOGLE CLOUD FIRESTORE INTEGRATION                -->
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Konfigurasi Persekitaran Firebase
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'iidex-2027-utem-app';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    // User's Provided Firebase Configuration (iidex-2027-utem)
+    const firebaseConfig = {
+      apiKey: "AIzaSyARW1dfL652E-g8FuLA2mLDDLwObIAPyKk",
+      authDomain: "iidex-2027-utem.firebaseapp.com",
+      projectId: "iidex-2027-utem",
+      storageBucket: "iidex-2027-utem.firebasestorage.app",
+      messagingSenderId: "519031524351",
+      appId: "1:519031524351:web:d2193375ede0b0d7b975ca",
+      measurementId: "G-YCP8TB2DN8"
+    };
 
     let db = null;
-    let auth = null;
-    let firebaseUser = null;
+    let isCloudConnected = false;
 
     // =========================================================================
-    // DEFINISI RUBRIK RASMI iIDEX 2027 (100 MARKAH KESELURUHAN - 10 ITEM)
+    // OFFICIAL iIDEX 2027 JUDGING RUBRIC (100 MARKS TOTAL - 7 SECTIONS / 10 ITEMS)
     // =========================================================================
     const RUBRIC_CRITERIA = [
       {
@@ -925,7 +938,7 @@
         title: 'Problem Solving Ability',
         maxMarks: 10,
         expectation: 'Usefulness in solving problem across local, regional, national, or global contexts.',
-        scale1_3: '1–3: Usefulness in solving problem (Basic/Local)',
+        scale1_3: '1–3: Usefulness in solving problem (Local/Basic)',
         scale4_7: '4–7: Regional problem',
         scale8_10: '8–10: Country and global problem'
       },
@@ -964,7 +977,7 @@
         section: '5. Commercializable, Market & Technology Transfer Potential (30 Marks Total)',
         title: '5a. Market Potential / Social Benefit',
         maxMarks: 10,
-        expectation: 'Evidence of market demand validation, user feedback, social impact, and revenue potential.',
+        expectation: 'Evidence of market demand validation, user feedback, social benefit, and innovation revenue potential.',
         scale1_3: '1–3: No evidence of market survey',
         scale4_7: '4–7: Evidence of market survey has been carried out',
         scale8_10: '8–10: User input, market survey, and innovation revenue potential are provided'
@@ -984,7 +997,7 @@
         section: '5. Commercializable, Market & Technology Transfer Potential (30 Marks Total)',
         title: '5c. Industry Partner / Technology Transfer',
         maxMarks: 10,
-        expectation: 'Degree of industry engagement, MoU/LoI, or active collaborator involvement.',
+        expectation: 'Degree of industry collaboration, MoU/LoI, or active collaborator presence.',
         scale1_3: '1–3: No evidence of collaboration with any industry',
         scale4_7: '4–7: Evidence of collaboration available',
         scale8_10: '8–10: Collaborator present'
@@ -1012,7 +1025,7 @@
     ];
 
     // =========================================================================
-    // KEADAAN APLIKASI GLOBAL (APP STATE)
+    // GLOBAL APPLICATION STATE
     // =========================================================================
     const state = {
       juries: [],
@@ -1021,35 +1034,35 @@
       settings: {
         showScoreToJury: true,
         teamsSheetUrl: 'https://teams.microsoft.com',
-        letterRef: 'UTeM.CRIM/iIDEX2027/JURI/01',
-        letterSigner: 'PROF. DR. ZULKIFLI BIN MOHD ROSLI | Pengerusi Jawatankuasa Penjurian iIDEX 2027, UTeM',
+        letterRef: 'UTeM.CRIM/iIDEX2027/JURY/01',
+        letterSigner: 'PROF. DR. ZULKIFLI BIN MOHD ROSLI | Chairman of Judging Committee, iIDEX 2027, UTeM',
         signatureDataUrl: ''
       },
       currentUser: null, // { role: 'jury' | 'admin', juryId?: string }
       currentScores: {}
     };
 
-    // Data Permulaan (Seed Data) supaya sistem sedia diuji serta-merta
+    // Initial Seed Data for Immediate Testing
     const INITIAL_PROJECTS = [
-      { projectId: 'IIDEX-001', title: 'Eco-Smart Autonomous Solar Harvester for Precision Agriculture', leader: 'Ir. Ts. Dr. Ahmad Faizal bin Ramli', category: 'Kejuruteraan & Teknologi Hijau', mode: 'F2F' },
-      { projectId: 'IIDEX-002', title: 'AI-Driven Early Diabetic Retinopathy Screening Mobile Platform', leader: 'Prof. Madya Dr. Siti Sarah binti Osman', category: 'Perubatan & Kesihatan Digital', mode: 'F2F' },
-      { projectId: 'IIDEX-003', title: 'Biodegradable Nanocellulose Packaging Film from Pineapple Leaf Waste', leader: 'Dr. Chong Wei Ming', category: 'Bahan Termaju & Kelestarian', mode: 'F2F' },
-      { projectId: 'IIDEX-004', title: 'Digital Twin Predictive Maintenance System for CNC Machining', leader: 'Ts. Nurul Huda binti Kamarudin', category: 'Industri 4.0 & Automasi', mode: 'Online' },
-      { projectId: 'IIDEX-005', title: 'Gamified Augmented Reality Module for Technical TVET Learning', leader: 'Dr. Kavitha a/p Subramaniam', category: 'Pendidikan Inovatif & ICT', mode: 'Online' }
+      { projectId: 'IIDEX-001', title: 'Eco-Smart Autonomous Solar Harvester for Precision Agriculture', leader: 'Ir. Ts. Dr. Ahmad Faizal Ramli', category: 'Engineering & Green Technology', mode: 'F2F' },
+      { projectId: 'IIDEX-002', title: 'AI-Driven Early Diabetic Retinopathy Screening Mobile Platform', leader: 'Assoc. Prof. Dr. Siti Sarah Osman', category: 'Healthcare & Digital Medicine', mode: 'F2F' },
+      { projectId: 'IIDEX-003', title: 'Biodegradable Nanocellulose Packaging Film from Pineapple Leaf Waste', leader: 'Dr. Chong Wei Ming', category: 'Advanced Materials & Sustainability', mode: 'F2F' },
+      { projectId: 'IIDEX-004', title: 'Digital Twin Predictive Maintenance System for CNC Machining', leader: 'Ts. Nurul Huda Kamarudin', category: 'Industry 4.0 & Automation', mode: 'Online' },
+      { projectId: 'IIDEX-005', title: 'Gamified Augmented Reality Module for Technical TVET Learning', leader: 'Dr. Kavitha Subramaniam', category: 'Innovative Education & ICT', mode: 'Online' }
     ];
 
     const INITIAL_JURIES = [
       {
         juryId: 'JF1',
         seqNum: 1,
-        name: 'Prof. Madya Ts. Dr. Azman bin Hashim',
+        name: 'Assoc. Prof. Ts. Dr. Azman Hashim',
         instType: 'UTeM',
         institution: 'Universiti Teknikal Malaysia Melaka (UTeM)',
-        faculty: 'FTKM - Fakulti Teknologi dan Kejuruteraan Mekanikal',
-        department: 'Jabatan Kejuruteraan Automotif',
-        expertise: 'Tenaga Boleh Baharu & Sistem Terma',
+        faculty: 'FTKM - Faculty of Mechanical Technology and Engineering',
+        department: 'Department of Automotive Engineering',
+        expertise: 'Renewable Energy & Thermal Systems',
         email: 'azman.f2f@utem.edu.my',
-        phone: '012-6789012',
+        phone: '+6012-6789012',
         mode: 'F2F',
         password: 'JURI2027-JF1',
         assignedProjects: ['IIDEX-001', 'IIDEX-002'],
@@ -1058,14 +1071,14 @@
       {
         juryId: 'JO1',
         seqNum: 1,
-        name: 'Dr. Farah Diba binti Sulaiman',
-        instType: 'Luar',
-        institution: 'Universiti Teknologi Malaysia (UTM)',
+        name: 'Prof. Dr. Elena Vance-Sterling',
+        instType: 'External',
+        institution: 'National University of Singapore (NUS)',
         faculty: '-',
-        department: 'Fakulti Komputeran',
-        expertise: 'Kecerdasan Buatan & Realiti Maya',
-        email: 'farah.online@utm.my',
-        phone: '019-3344556',
+        department: 'School of Computing',
+        expertise: 'Artificial Intelligence & Virtual Reality',
+        email: 'elena.online@nus.edu.sg',
+        phone: '+65-91234567',
         mode: 'Online',
         password: 'JURI2027-JO1',
         assignedProjects: ['IIDEX-004', 'IIDEX-005'],
@@ -1074,68 +1087,70 @@
     ];
 
     // =========================================================================
-    // INISIALISASI FIREBASE & PENYEGERAKAN DATA REALTIME
+    // FIREBASE INITIALIZATION & REAL-TIME LISTENERS
     // =========================================================================
     async function initApp() {
       try {
-        if (firebaseConfig) {
-          const app = initializeApp(firebaseConfig);
-          auth = getAuth(app);
-          db = getFirestore(app);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        isCloudConnected = true;
 
-          // RULE 3: Autentikasi terlebih dahulu sebelum sebarang operasi Firestore
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-
-          firebaseUser = auth.currentUser;
-          await seedInitialDataIfEmpty();
-          setupFirestoreListeners();
-        } else {
-          // Fallback jika dijalankan tanpa konfigurasi awan
-          state.projects = [...INITIAL_PROJECTS];
-          state.juries = [...INITIAL_JURIES];
-          finishLoading();
-        }
+        await seedInitialDataIfEmpty();
+        setupFirestoreListeners();
       } catch (err) {
-        console.error('Ralat sambungan awan:', err);
+        console.error('Cloud connection error:', err);
+        isCloudConnected = false;
+        updateCloudBadge(false);
         state.projects = [...INITIAL_PROJECTS];
         state.juries = [...INITIAL_JURIES];
         finishLoading();
       }
     }
 
-    // Isi data awal sekiranya koleksi Firestore masih kosong
+    function updateCloudBadge(connected) {
+      const badge = document.getElementById('db-status-badge');
+      if (!badge) return;
+      if (connected) {
+        badge.className = 'hidden md:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud Live';
+      } else {
+        badge.className = 'hidden md:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Local Mode';
+      }
+    }
+
+    // Seed initial records if Firestore collections are empty
     async function seedInitialDataIfEmpty() {
-      if (!db || !firebaseUser) return;
-      const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'global');
+      if (!db) return;
+      const settingsRef = doc(db, 'iidex_settings', 'global');
       const settingsSnap = await getDoc(settingsRef);
 
       if (!settingsSnap.exists()) {
         await setDoc(settingsRef, state.settings);
         for (const p of INITIAL_PROJECTS) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'projects', p.projectId), p);
+          await setDoc(doc(db, 'iidex_projects', p.projectId), p);
         }
         for (const j of INITIAL_JURIES) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'juries', j.juryId), j);
+          await setDoc(doc(db, 'iidex_juries', j.juryId), j);
         }
       }
     }
 
-    // Langgan perubahan masa nyata (Realtime onSnapshot)
+    // Real-time Firestore subscriptions
     function setupFirestoreListeners() {
-      if (!db || !firebaseUser) return;
+      if (!db) return;
       let loadedCount = 0;
       const checkReady = () => {
         loadedCount++;
-        if (loadedCount >= 4) finishLoading();
+        if (loadedCount >= 4) {
+          updateCloudBadge(true);
+          finishLoading();
+        }
       };
 
       // 1. Settings
       onSnapshot(
-        doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'global'),
+        doc(db, 'iidex_settings', 'global'),
         (snap) => {
           if (snap.exists()) {
             state.settings = { ...state.settings, ...snap.data() };
@@ -1143,12 +1158,15 @@
           }
           checkReady();
         },
-        (err) => console.error('Ralat listener settings:', err)
+        (err) => {
+          console.error('Settings listener error:', err);
+          checkReady();
+        }
       );
 
       // 2. Juries
       onSnapshot(
-        collection(db, 'artifacts', appId, 'public', 'data', 'juries'),
+        collection(db, 'iidex_juries'),
         (snap) => {
           const list = [];
           snap.forEach(d => list.push(d.data()));
@@ -1157,12 +1175,15 @@
           refreshAllViews();
           checkReady();
         },
-        (err) => console.error('Ralat listener juries:', err)
+        (err) => {
+          console.error('Juries listener error:', err);
+          checkReady();
+        }
       );
 
       // 3. Projects
       onSnapshot(
-        collection(db, 'artifacts', appId, 'public', 'data', 'projects'),
+        collection(db, 'iidex_projects'),
         (snap) => {
           const list = [];
           snap.forEach(d => list.push(d.data()));
@@ -1171,12 +1192,15 @@
           refreshAllViews();
           checkReady();
         },
-        (err) => console.error('Ralat listener projects:', err)
+        (err) => {
+          console.error('Projects listener error:', err);
+          checkReady();
+        }
       );
 
       // 4. Evaluations
       onSnapshot(
-        collection(db, 'artifacts', appId, 'public', 'data', 'evaluations'),
+        collection(db, 'iidex_evaluations'),
         (snap) => {
           const list = [];
           snap.forEach(d => list.push(d.data()));
@@ -1184,7 +1208,10 @@
           refreshAllViews();
           checkReady();
         },
-        (err) => console.error('Ralat listener evaluations:', err)
+        (err) => {
+          console.error('Evaluations listener error:', err);
+          checkReady();
+        }
       );
     }
 
@@ -1207,7 +1234,7 @@
     }
 
     // =========================================================================
-    // FUNGSI UTILITI UI (TOAST & MODAL)
+    // UI UTILITIES (TOAST & MODAL)
     // =========================================================================
     window.showToast = function(message, type = 'info') {
       const container = document.getElementById('toast-container');
@@ -1248,18 +1275,18 @@
       document.getElementById('custom-modal').classList.add('hidden');
     };
 
-    window.copyToClipboard = function(text, label = 'Teks') {
+    window.copyToClipboard = function(text, label = 'Credentials') {
       const tempInput = document.createElement('textarea');
       tempInput.value = text;
       document.body.appendChild(tempInput);
       tempInput.select();
       document.execCommand('copy');
       document.body.removeChild(tempInput);
-      showToast(`${label} berjaya disalin ke papan keratan!`, 'success');
+      showToast(`${label} copied to clipboard!`, 'success');
     };
 
     // =========================================================================
-    // PENGURUSAN TAB PENGESAHAN, PENDAFTARAN & LOG MASUK
+    // AUTHENTICATION, REGISTRATION & LOGIN HANDLERS
     // =========================================================================
     window.switchAuthTab = function(tab) {
       ['login', 'register', 'admin'].forEach(t => {
@@ -1295,7 +1322,7 @@
       }
     };
 
-    // Pendaftaran Juri Baharu + Penjanaan ID (JFx / JOx) & Kata Laluan Automatik
+    // Jury Registration + Sequential ID (JFx / JOx) & Password Generation
     window.handleJuryRegister = async function(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
@@ -1309,23 +1336,23 @@
       const mode = document.querySelector('input[name="reg-mode"]:checked').value;
 
       if (instType === 'UTeM' && !faculty) {
-        showToast('Sila pilih Fakulti UTeM bagi staf UTeM.', 'error');
+        showToast('Please select your UTeM Faculty.', 'error');
         return;
       }
 
-      // Semak jika emel telah berdaftar
+      // Check for duplicate email
       if (state.juries.some(j => j.email.toLowerCase() === email)) {
-        showToast('Alamat emel ini telah didaftarkan. Sila log masuk terus.', 'error');
+        showToast('This email address is already registered. Please sign in.', 'error');
         return;
       }
 
-      // Kira nombor urutan mengikut mod (JF1, JF2... atau JO1, JO2...)
+      // Sequential numbering per mode (JF1, JF2... or JO1, JO2...)
       const sameModeCount = state.juries.filter(j => j.mode === mode).length;
       const nextNum = sameModeCount + 1;
       const prefix = mode === 'F2F' ? 'JF' : 'JO';
       const juryId = `${prefix}${nextNum}`;
 
-      // Jana Kata Laluan Rawak Selamat
+      // Auto-generate secure password
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       const generatedPassword = `iIDEX27-${juryId}-${randomDigits}`;
 
@@ -1347,8 +1374,8 @@
       };
 
       try {
-        if (db && firebaseUser) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'juries', juryId), newJury);
+        if (db && isCloudConnected) {
+          await setDoc(doc(db, 'iidex_juries', juryId), newJury);
         } else {
           state.juries.push(newJury);
         }
@@ -1356,46 +1383,45 @@
         document.getElementById('form-jury-register').reset();
         toggleUtemFacultyField();
 
-        // Papar Modal Butiran ID & Kata Laluan untuk Juri simpan
-        const copySummary = `ID Juri iIDEX 2027: ${juryId}\nNama: ${name}\nEmel Log Masuk: ${email}\nKata Laluan: ${generatedPassword}\nMod Penilaian: ${mode}`;
+        const copySummary = `iIDEX 2027 Jury ID: ${juryId}\nFull Name: ${name}\nLogin Email: ${email}\nPassword: ${generatedPassword}\nEvaluation Mode: ${mode}`;
         openModal(`
           <div class="p-6 sm:p-8 text-center">
             <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
               <i class="fa-solid fa-circle-check"></i>
             </div>
-            <h3 class="text-xl font-extrabold text-slate-900">Pendaftaran Juri Berjaya!</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">Rekod anda telah disimpan dan dipautkan ke senarai rujukan Ketua Juri. Sila simpan ID dan Kata Laluan anda di bawah:</p>
+            <h3 class="text-xl font-extrabold text-slate-900">Jury Registration Successful!</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Your profile has been synced to the Chief Judge master directory. Please save your assigned Jury ID and Password below:</p>
 
             <div class="mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left space-y-2.5 text-xs sm:text-sm">
               <div class="flex justify-between items-center border-b border-slate-200 pb-2">
-                <span class="text-slate-500">ID Juri Rasmi (${mode}):</span>
+                <span class="text-slate-500">Official Jury ID (${mode}):</span>
                 <span class="font-mono text-lg font-extrabold text-[#0B1F3A] bg-amber-200/70 px-2.5 py-0.5 rounded">${juryId}</span>
               </div>
               <div class="flex justify-between items-center border-b border-slate-200 pb-2">
-                <span class="text-slate-500">Emel Log Masuk:</span>
+                <span class="text-slate-500">Login Email:</span>
                 <span class="font-semibold text-slate-900">${email}</span>
               </div>
               <div class="flex justify-between items-center">
-                <span class="text-slate-500">Kata Laluan Dijana:</span>
+                <span class="text-slate-500">Generated Password:</span>
                 <span class="font-mono font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded border border-rose-200">${generatedPassword}</span>
               </div>
             </div>
 
             <div class="mt-6 flex flex-col sm:flex-row gap-3">
-              <button onclick="copyToClipboard(\`${copySummary}\`, 'Maklumat Log Masuk')" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <button onclick="copyToClipboard(\`${copySummary}\`, 'Login Credentials')" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
                 <i class="fa-solid fa-copy"></i>
-                <span>Salin Maklumat Log Masuk</span>
+                <span>Copy Credentials</span>
               </button>
               <button onclick="loginDirectlyAsJury('${juryId}')" class="flex-1 py-3 px-4 rounded-xl bg-[#0B1F3A] hover:bg-[#163A6B] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
                 <i class="fa-solid fa-right-to-bracket"></i>
-                <span>Terus Masuk ke Portal Juri</span>
+                <span>Proceed to Judging Portal</span>
               </button>
             </div>
           </div>
         `);
       } catch (err) {
         console.error(err);
-        showToast('Gagal menyimpan pendaftaran. Sila cuba lagi.', 'error');
+        showToast('Failed to save registration. Please try again.', 'error');
       }
     };
 
@@ -1406,7 +1432,7 @@
 
       const found = state.juries.find(j => j.email.toLowerCase() === email && j.password === password);
       if (!found) {
-        showToast('Emel atau kata laluan tidak sah. Sila semak semula.', 'error');
+        showToast('Invalid email address or password. Please verify your credentials.', 'error');
         return;
       }
 
@@ -1426,19 +1452,20 @@
       document.getElementById('logged-in-info').classList.remove('hidden');
       document.getElementById('logged-in-info').classList.add('flex');
       document.getElementById('nav-user-name').textContent = jury.name;
-      document.getElementById('nav-user-role').textContent = `Panel Juri (${jury.juryId} • ${jury.mode})`;
+      document.getElementById('nav-user-role').textContent = `Panel Evaluator (${jury.juryId} • ${jury.mode})`;
 
       renderJuryDashboard();
-      showToast(`Selamat datang, ${jury.name} (${jury.juryId})!`, 'success');
+      showToast(`Welcome, ${jury.name} (${jury.juryId})!`, 'success');
     };
 
     window.handleAdminLogin = function(e) {
       e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim().toLowerCase();
       const pwd = document.getElementById('admin-password').value.trim();
-      if (pwd === 'admin2027' || pwd === 'iidex2027') {
+      if ((email === 'admin@utem.edu.my' || email === 'chief@utem.edu.my') && (pwd === 'admin2027' || pwd === 'iidex2027')) {
         quickDemoAdminLogin();
       } else {
-        showToast('Kata laluan Ketua Juri tidak tepat. (Petunjuk lalai: admin2027)', 'error');
+        showToast('Invalid Chief Judge credentials. (Default: admin@utem.edu.my / admin2027)', 'error');
       }
     };
 
@@ -1450,11 +1477,11 @@
 
       document.getElementById('logged-in-info').classList.remove('hidden');
       document.getElementById('logged-in-info').classList.add('flex');
-      document.getElementById('nav-user-name').textContent = 'Ketua Juri & Urus Setia';
-      document.getElementById('nav-user-role').textContent = 'Pentadbir Utama iIDEX 2027';
+      document.getElementById('nav-user-name').textContent = 'Chief Judge & Secretariat';
+      document.getElementById('nav-user-role').textContent = 'iIDEX 2027 Administrator';
 
       renderAdminDashboard();
-      showToast('Log masuk Ketua Juri berjaya.', 'success');
+      showToast('Signed in to Chief Judge Control Center.', 'success');
     };
 
     window.logoutUser = function() {
@@ -1464,7 +1491,7 @@
       document.getElementById('view-auth').classList.remove('hidden');
       document.getElementById('logged-in-info').classList.add('hidden');
       document.getElementById('logged-in-info').classList.remove('flex');
-      showToast('Anda telah log keluar daripada sistem.', 'info');
+      showToast('You have been signed out.', 'info');
     };
 
     function renderDemoJuryButtons() {
@@ -1483,13 +1510,13 @@
     }
 
     // =========================================================================
-    // PAPARAN JURI: DASHBOARD, RUBRIK & PENGIRAAN MARKAH
+    // JURY DASHBOARD: RUBRIC RENDERING & SCORE CALCULATION
     // =========================================================================
     function renderRubricForm() {
       const container = document.getElementById('rubric-items-container');
       let lastSection = '';
 
-      container.innerHTML = RUBRIC_CRITERIA.map((item, idx) => {
+      container.innerHTML = RUBRIC_CRITERIA.map((item) => {
         const showSectionHeader = item.section !== lastSection;
         lastSection = item.section;
 
@@ -1513,18 +1540,18 @@
             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-slate-300 transition">
               <div class="flex flex-wrap items-start justify-between gap-2 mb-1.5">
                 <h4 class="text-sm font-bold text-slate-900">${item.title} <span class="text-xs font-semibold text-amber-700">(${item.maxMarks} Marks)</span></h4>
-                <span id="badge-score-${item.id}" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700">Skor: - / 10</span>
+                <span id="badge-score-${item.id}" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700">Score: - / 10</span>
               </div>
               <p class="text-xs text-slate-600 mb-3 leading-relaxed">${item.expectation}</p>
 
-              <!-- Panduan Skala 1-3, 4-7, 8-10 -->
+              <!-- Expectation Scale 1-3, 4-7, 8-10 -->
               <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-3 text-[11px]">
                 <div class="p-2 rounded-lg bg-rose-50/70 border border-rose-200/70 text-rose-900">${item.scale1_3}</div>
                 <div class="p-2 rounded-lg bg-amber-50/70 border border-amber-200/70 text-amber-900">${item.scale4_7}</div>
                 <div class="p-2 rounded-lg bg-emerald-50/70 border border-emerald-200/70 text-emerald-900">${item.scale8_10}</div>
               </div>
 
-              <!-- Butang Pilihan Skor 1 hingga 10 -->
+              <!-- Score Selection Buttons (1 to 10) -->
               <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
                 ${buttonsHtml}
               </div>
@@ -1537,14 +1564,13 @@
     window.setCriterionScore = function(criterionId, score) {
       state.currentScores[criterionId] = score;
 
-      // Kemas kini visual butang aktif
       document.querySelectorAll(`.score-btn-${criterionId}`).forEach(btn => btn.classList.remove('active'));
       const activeBtn = document.getElementById(`btn-${criterionId}-${score}`);
       if (activeBtn) activeBtn.classList.add('active');
 
       const badge = document.getElementById(`badge-score-${criterionId}`);
       if (badge) {
-        badge.textContent = `Skor: ${score} / 10`;
+        badge.textContent = `Score: ${score} / 10`;
         badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#0B1F3A] text-amber-400';
       }
 
@@ -1555,7 +1581,7 @@
       const total = Object.values(state.currentScores).reduce((sum, val) => sum + (Number(val) || 0), 0);
       const liveEl = document.getElementById('live-total-score');
       if (liveEl) {
-        liveEl.textContent = state.settings.showScoreToJury ? total : 'SULIT';
+        liveEl.textContent = state.settings.showScoreToJury ? total : 'HIDDEN';
       }
     }
 
@@ -1565,11 +1591,11 @@
 
       document.getElementById('jury-display-id').textContent = jury.juryId;
       document.getElementById('jury-display-name').textContent = jury.name;
-      document.getElementById('jury-display-mode').textContent = jury.mode === 'F2F' ? 'Bersemuka (F2F)' : 'Dalam Talian (Online)';
+      document.getElementById('jury-display-mode').textContent = jury.mode === 'F2F' ? 'Face-to-Face (F2F)' : 'Online Judging';
       document.getElementById('jury-display-inst').textContent = `${jury.institution}${jury.faculty && jury.faculty !== '-' ? ' • ' + jury.faculty : ''}`;
-      document.getElementById('jury-display-exp').textContent = `Kepakaran: ${jury.expertise} | Jabatan: ${jury.department}`;
+      document.getElementById('jury-display-exp').textContent = `Expertise: ${jury.expertise} | Department: ${jury.department}`;
 
-      // Kawalan kotak skor langsung berdasarkan tetapan Ketua Juri
+      // Respect Chief Judge's visibility setting
       const liveBox = document.getElementById('rubric-live-score-box');
       if (state.settings.showScoreToJury) {
         liveBox.classList.remove('hidden');
@@ -1581,12 +1607,12 @@
       const myEvals = state.evaluations.filter(ev => ev.juryId === jury.juryId);
       const evaluatedIds = new Set(myEvals.map(ev => ev.projectId));
 
-      // Kemas kini kemajuan & butang Surat Lantikan Automatik
+      // Update completion progress & auto-enable Letter of Appointment button
       const completedCount = assignedIds.filter(pid => evaluatedIds.has(pid)).length;
       const totalAssigned = assignedIds.length;
       document.getElementById('jury-progress-text').textContent = totalAssigned > 0
-        ? `${completedCount} daripada ${totalAssigned} projek selesai dinilai`
-        : 'Menunggu pemetaan projek oleh Ketua Juri';
+        ? `${completedCount} of ${totalAssigned} assigned projects evaluated`
+        : 'Awaiting project assignment by Chief Judge';
 
       const letterBtn = document.getElementById('btn-generate-letter');
       if (totalAssigned > 0 && completedCount === totalAssigned) {
@@ -1597,29 +1623,28 @@
         letterBtn.className = 'px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed bg-slate-200 text-slate-500';
       }
 
-      // Render senarai projek ditugaskan di kolum kiri & dropdown
+      // Render assigned projects list & dropdown
       document.getElementById('assigned-count-pill').textContent = totalAssigned;
       const listContainer = document.getElementById('assigned-projects-list');
       const selectDropdown = document.getElementById('eval-project-select');
 
-      selectDropdown.innerHTML = '<option value="">-- Sila Pilih Projek / Peserta --</option>';
+      selectDropdown.innerHTML = '<option value="">-- Please Select Project / Participant --</option>';
 
       if (totalAssigned === 0) {
         listContainer.innerHTML = `
           <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-            <i class="fa-solid fa-clock mr-1"></i> Belum ada projek dipetakan kepada anda. Anda masih boleh memasukkan <strong>Project ID</strong> secara manual pada borang rubrik jika diarahkan oleh Ketua Juri.
+            <i class="fa-solid fa-clock mr-1"></i> No projects have been assigned to you yet. You may still enter a <strong>Project ID</strong> manually on the rubric form if instructed by the Chief Judge.
           </div>
         `;
       } else {
         listContainer.innerHTML = assignedIds.map(pid => {
-          const proj = state.projects.find(p => p.projectId === pid) || { projectId: pid, title: 'Projek Inovasi iIDEX', leader: '-', category: '-' };
+          const proj = state.projects.find(p => p.projectId === pid) || { projectId: pid, title: 'iIDEX Innovation Project', leader: '-', category: '-' };
           const evalRecord = myEvals.find(ev => ev.projectId === pid);
           const isDone = Boolean(evalRecord);
 
-          // Tambah ke dropdown
           const opt = document.createElement('option');
           opt.value = pid;
-          opt.textContent = `${pid} — ${proj.title} ${isDone ? '(Selesai)' : ''}`;
+          opt.textContent = `${pid} — ${proj.title} ${isDone ? '(Completed)' : ''}`;
           selectDropdown.appendChild(opt);
 
           return `
@@ -1627,8 +1652,8 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-[#0B1F3A] text-amber-300">${pid}</span>
                 ${isDone
-                  ? `<span class="text-[11px] font-bold text-emerald-700 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Selesai ${state.settings.showScoreToJury ? `(${evalRecord.totalScore}/100)` : ''}</span>`
-                  : `<span class="text-[11px] font-bold text-amber-600 flex items-center gap-1"><i class="fa-regular fa-clock"></i> Belum Dinilai</span>`
+                  ? `<span class="text-[11px] font-bold text-emerald-700 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Completed ${state.settings.showScoreToJury ? `(${evalRecord.totalScore}/100)` : ''}</span>`
+                  : `<span class="text-[11px] font-bold text-amber-600 flex items-center gap-1"><i class="fa-regular fa-clock"></i> Pending</span>`
                 }
               </div>
               <p class="text-xs font-bold text-slate-900 mt-1.5 line-clamp-2">${proj.title}</p>
@@ -1674,34 +1699,33 @@
       banner.classList.remove('hidden');
 
       document.getElementById('sel-proj-id').textContent = cleanId;
-      document.getElementById('sel-proj-title').textContent = proj ? proj.title : 'Projek Didaftarkan Secara Manual';
-      document.getElementById('sel-proj-leader').textContent = proj ? proj.leader : 'Peserta iIDEX 2027';
-      document.getElementById('sel-proj-cat').textContent = proj ? proj.category : 'Umum';
+      document.getElementById('sel-proj-title').textContent = proj ? proj.title : 'Manually Entered Project ID';
+      document.getElementById('sel-proj-leader').textContent = proj ? proj.leader : 'iIDEX 2027 Participant';
+      document.getElementById('sel-proj-cat').textContent = proj ? proj.category : 'General Innovation';
 
-      // Semak jika juri sudah pernah menilai projek ini (muatkan skor sedia ada untuk suntingan)
       const existingEval = state.evaluations.find(ev => ev.juryId === state.currentUser?.juryId && ev.projectId === cleanId);
       const statusBadge = document.getElementById('sel-proj-status');
 
-      // Tetapkan semula skor borang
+      // Reset form scores
       state.currentScores = {};
       RUBRIC_CRITERIA.forEach(c => {
         document.querySelectorAll(`.score-btn-${c.id}`).forEach(b => b.classList.remove('active'));
         const badge = document.getElementById(`badge-score-${c.id}`);
         if (badge) {
-          badge.textContent = 'Skor: - / 10';
+          badge.textContent = 'Score: - / 10';
           badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700';
         }
       });
 
       if (existingEval) {
-        statusBadge.textContent = 'Telah Dinilai (Boleh Dikemas Kini)';
+        statusBadge.textContent = 'Evaluated (Editable)';
         statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
         document.getElementById('eval-remarks').value = existingEval.remarks || '';
         Object.entries(existingEval.scores || {}).forEach(([cid, val]) => {
           setCriterionScore(cid, val);
         });
       } else {
-        statusBadge.textContent = 'Belum Dinilai';
+        statusBadge.textContent = 'Pending Evaluation';
         statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900';
         document.getElementById('eval-remarks').value = '';
         updateLiveScoreTotal();
@@ -1712,10 +1736,10 @@
       if (totalScore >= 80) return 'Gold Medal';
       if (totalScore >= 70) return 'Silver Medal';
       if (totalScore >= 60) return 'Bronze Medal';
-      return 'Sijil Penyertaan';
+      return 'Participation';
     }
 
-    // Hantar & Kira Markah Penilaian Rubrik
+    // Submit & Auto-Calculate Evaluation Marks
     window.handleSubmitEvaluation = async function(e) {
       e.preventDefault();
       const jury = state.juries.find(j => j.juryId === state.currentUser?.juryId);
@@ -1723,14 +1747,13 @@
 
       const projectId = document.getElementById('eval-project-input').value.trim().toUpperCase();
       if (!projectId) {
-        showToast('Sila masukkan atau pilih Project ID sebelum menghantar markah.', 'error');
+        showToast('Please select or enter a Project ID before submitting.', 'error');
         return;
       }
 
-      // Pastikan semua 10 item rubrik telah diberi markah
       const missingCriteria = RUBRIC_CRITERIA.filter(c => !state.currentScores[c.id]);
       if (missingCriteria.length > 0) {
-        showToast(`Sila lengkapkan markah bagi semua kriteria (${missingCriteria.length} item belum diisi).`, 'error');
+        showToast(`Please score all 10 rubric items (${missingCriteria.length} item(s) remaining).`, 'error');
         return;
       }
 
@@ -1746,7 +1769,7 @@
         juryName: jury.name,
         juryMode: jury.mode,
         projectId,
-        projectTitle: proj ? proj.title : `Produk ${projectId}`,
+        projectTitle: proj ? proj.title : `Innovation Product ${projectId}`,
         scores: { ...state.currentScores },
         totalScore,
         medal,
@@ -1755,8 +1778,8 @@
       };
 
       try {
-        if (db && firebaseUser) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'evaluations', evalDocId), evalRecord);
+        if (db && isCloudConnected) {
+          await setDoc(doc(db, 'iidex_evaluations', evalDocId), evalRecord);
         } else {
           const idx = state.evaluations.findIndex(x => x.evalId === evalDocId);
           if (idx >= 0) state.evaluations[idx] = evalRecord;
@@ -1764,24 +1787,24 @@
           renderJuryDashboard();
         }
 
-        // Papar pengesahan mengikut tetapan Ketua Juri (Visible atau Hidden)
+        // Display confirmation based on Chief Judge's visibility control
         if (state.settings.showScoreToJury) {
           const medalColors = {
             'Gold Medal': 'bg-amber-100 text-amber-800 border-amber-300',
             'Silver Medal': 'bg-slate-200 text-slate-800 border-slate-300',
             'Bronze Medal': 'bg-orange-100 text-orange-800 border-orange-300',
-            'Sijil Penyertaan': 'bg-sky-100 text-sky-800 border-sky-300'
+            'Participation': 'bg-sky-100 text-sky-800 border-sky-300'
           };
           openModal(`
             <div class="p-6 sm:p-8 text-center">
               <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-3">
                 <i class="fa-solid fa-check-double"></i>
               </div>
-              <h3 class="text-xl font-extrabold text-slate-900">Markah Penilaian Berjaya Direkodkan!</h3>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">Projek: <strong class="text-slate-800">${projectId}</strong></p>
+              <h3 class="text-xl font-extrabold text-slate-900">Evaluation Marks Submitted!</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Project ID: <strong class="text-slate-800">${projectId}</strong></p>
 
               <div class="mt-5 p-5 rounded-2xl bg-[#0B1F3A] text-white">
-                <span class="text-xs uppercase tracking-wider text-slate-300">Jumlah Markah Keseluruhan</span>
+                <span class="text-xs uppercase tracking-wider text-slate-300">Auto-Calculated Total Score</span>
                 <div class="text-4xl font-extrabold text-amber-400 my-1">${totalScore} <span class="text-lg text-slate-300">/ 100</span></div>
                 <span class="inline-block mt-2 px-3.5 py-1 rounded-full text-xs font-extrabold border ${medalColors[medal]}">
                   <i class="fa-solid fa-medal mr-1"></i> ${medal}
@@ -1789,69 +1812,68 @@
               </div>
 
               <button onclick="closeModal()" class="mt-6 w-full py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#163A6B] text-white font-bold text-sm">
-                Selesai & Teruskan
+                Done & Continue
               </button>
             </div>
           `);
         } else {
-          // Mod Hidden: Markah disembunyikan daripada juri
           openModal(`
             <div class="p-6 sm:p-8 text-center">
               <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-3">
                 <i class="fa-solid fa-lock"></i>
               </div>
-              <h3 class="text-xl font-extrabold text-slate-900">Penilaian Telah Dihantar Secara Sulit</h3>
+              <h3 class="text-xl font-extrabold text-slate-900">Evaluation Recorded Confidentially</h3>
               <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                Terima kasih. Markah bagi projek <strong>${projectId}</strong> telah direkodkan secara automatik ke dalam pangkalan data induk Ketua Juri & Teams Sheet. Selaras dengan polisi penjurian, paparan jumlah markah ditetapkan sebagai <strong>Sulit (Hidden)</strong>.
+                Thank you. Your evaluation for <strong>${projectId}</strong> has been securely transmitted to the Chief Judge master database & Teams Sheet. In accordance with judging policy, final score display is set to <strong>Hidden (Confidential)</strong>.
               </p>
               <button onclick="closeModal()" class="mt-6 w-full py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#163A6B] text-white font-bold text-sm">
-                Tutup Notis
+                Close Notice
               </button>
             </div>
           `);
         }
       } catch (err) {
         console.error(err);
-        showToast('Gagal menghantar markah penilaian.', 'error');
+        showToast('Failed to submit evaluation marks.', 'error');
       }
     };
 
     // =========================================================================
-    // PENJANAAN SURAT LANTIKAN AUTOMATIK (LETTER OF APPOINTMENT)
+    // AUTO-GENERATED OFFICIAL LETTER OF APPOINTMENT
     // =========================================================================
     window.openAppointmentLetterModal = function(previewJury = null) {
       const jury = previewJury || state.juries.find(j => j.juryId === state.currentUser?.juryId);
       if (!jury) return;
 
-      const todayStr = new Date().toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
+      const todayStr = new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
       const signerParts = (state.settings.letterSigner || '').split('|');
       const signerName = (signerParts[0] || 'PROF. DR. ZULKIFLI BIN MOHD ROSLI').trim();
-      const signerRole = (signerParts[1] || 'Pengerusi Jawatankuasa Penjurian iIDEX 2027, UTeM').trim();
+      const signerRole = (signerParts[1] || 'Chairman of Judging Committee, iIDEX 2027, UTeM').trim();
 
       const signatureHtml = state.settings.signatureDataUrl
-        ? `<img src="${state.settings.signatureDataUrl}" alt="Tandatangan Rasmi" class="h-16 object-contain mb-1" />`
+        ? `<img src="${state.settings.signatureDataUrl}" alt="Official Signature" class="h-16 object-contain mb-1" />`
         : `<div class="font-serif italic text-2xl text-[#0B1F3A] select-none my-2">Zulkifli M. Rosli</div>`;
 
       openModal(`
         <div class="bg-slate-100 p-3 sm:p-4 border-b border-slate-200 flex items-center justify-between no-print">
-          <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-file-contract text-amber-600 mr-1.5"></i> Surat Lantikan Rasmi Panel Penilai iIDEX 2027</span>
+          <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-file-contract text-amber-600 mr-1.5"></i> Official Letter of Appointment • iIDEX 2027</span>
           <div class="flex items-center gap-2">
             <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[#0B1F3A] hover:bg-[#163A6B] text-white text-xs font-bold flex items-center gap-1.5 shadow">
               <i class="fa-solid fa-print"></i>
-              <span>Cetak / Simpan PDF</span>
+              <span>Print / Save as PDF</span>
             </button>
             <button onclick="closeModal()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300">
-              Tutup
+              Close
             </button>
           </div>
         </div>
 
         <div id="printable-letter-area" class="p-6 sm:p-10 bg-white text-slate-900 text-xs sm:text-sm leading-relaxed space-y-4">
-          <!-- Kepala Surat Rasmi -->
+          <!-- Official University Letterhead -->
           <div class="border-b-2 border-[#0B1F3A] pb-4 flex items-center justify-between gap-4">
             <div>
               <h2 class="font-serif text-lg sm:text-xl font-bold text-[#0B1F3A]">UNIVERSITI TEKNIKAL MALAYSIA MELAKA (UTeM)</h2>
-              <p class="text-xs font-semibold text-amber-700">JAWATANKUASA INDUK PENJURIAN iIDEX 2027</p>
+              <p class="text-xs font-semibold text-amber-700">JUDGING & EVALUATION COMMITTEE • iIDEX 2027</p>
               <p class="text-[11px] text-slate-500">Hang Tuah Jaya, 76100 Durian Tunggal, Melaka, Malaysia</p>
             </div>
             <div class="w-12 h-12 rounded-xl bg-[#0B1F3A] text-amber-400 flex items-center justify-center font-extrabold text-base shrink-0">
@@ -1860,8 +1882,8 @@
           </div>
 
           <div class="flex justify-between text-xs pt-1">
-            <div><strong>Ruj. Kami:</strong> ${state.settings.letterRef}</div>
-            <div><strong>Tarikh:</strong> ${todayStr}</div>
+            <div><strong>Our Ref:</strong> ${state.settings.letterRef}</div>
+            <div><strong>Date:</strong> ${todayStr}</div>
           </div>
 
           <div class="pt-2">
@@ -1869,36 +1891,31 @@
             <p>${jury.department}</p>
             ${jury.faculty && jury.faculty !== '-' ? `<p>${jury.faculty}</p>` : ''}
             <p>${jury.institution}</p>
-            <p class="mt-1 font-mono text-xs text-slate-600">ID Panel Penilai: <strong>${jury.juryId}</strong> (${jury.mode === 'F2F' ? 'Bersemuka / F2F' : 'Dalam Talian / Online'})</p>
+            <p class="mt-1 font-mono text-xs text-slate-600">Assigned Jury ID: <strong>${jury.juryId}</strong> (${jury.mode === 'F2F' ? 'Face-to-Face' : 'Online Evaluation'})</p>
           </div>
 
-          <p class="pt-2">YBhg. Prof. / Prof. Madya / Dr. / Ts. / Tuan / Puan,</p>
+          <p class="pt-2">Dear Prof. / Assoc. Prof. / Dr. / Ts. / Sir / Madam,</p>
 
           <h3 class="font-bold text-sm sm:text-base text-[#0B1F3A] underline uppercase">
-            PELANTIKAN DAN PENGHARGAAN SEBAGAI PANEL PENILAI PERTANDINGAN INOVASI iIDEX 2027
+            APPOINTMENT AND APPRECIATION AS OFFICIAL PANEL EVALUATOR FOR iIDEX 2027
           </h3>
 
           <p class="text-justify">
-            Dengan segala hormatnya perkara di atas adalah dirujuk.
+            With warm greetings from Universiti Teknikal Malaysia Melaka (UTeM).
           </p>
 
           <p class="text-justify">
-            2. Sukacita dimaklumkan bahawa pihak Jawatankuasa Induk <strong>International Innovation & Design Exposition (iIDEX 2027)</strong>, Universiti Teknikal Malaysia Melaka (UTeM) merakamkan setinggi-tinggi penghargaan dan mengesahkan pelantikan YBhg. Prof. / Dr. / Ts. / Tuan / Puan sebagai <strong>Panel Penilai Rasmi</strong> bagi bidang kepakaran <em>${jury.expertise}</em> secara <strong>${jury.mode === 'F2F' ? 'Bersemuka (F2F)' : 'Dalam Talian (Online)'}</strong>.
+            2. The Organizing and Judging Committee of the <strong>International Innovation & Design Exposition (iIDEX 2027)</strong> is pleased to officially appoint and recognize your contribution as an <strong>Official Panel Jury</strong> in the field of <em>${jury.expertise}</em> under the <strong>${jury.mode === 'F2F' ? 'Face-to-Face (F2F)' : 'Online Judging'}</strong> evaluation mode.
           </p>
 
           <p class="text-justify">
-            3. Pihak jawatankuasa turut mengesahkan bahawa YBhg. Prof. / Dr. / Ts. / Tuan / Puan telah menyempurnakan penilaian bagi kesemua produk inovasi yang dipertanggungjawabkan dengan penuh integriti dan profesionalisme.
+            3. This letter further certifies that you have successfully completed and submitted all assigned innovation evaluations with utmost professionalism, fairness, and academic integrity.
           </p>
 
-          <p>Sekian, terima kasih.</p>
-
-          <div class="pt-2">
-            <p class="font-bold text-xs uppercase tracking-wide">"MALAYSIA MADANI"</p>
-            <p class="font-bold text-xs uppercase tracking-wide">"BERKHIDMAT UNTUK NEGARA"</p>
-          </div>
+          <p>We sincerely thank you for your invaluable expertise and support toward the success of iIDEX 2027.</p>
 
           <div class="pt-4">
-            <p>Saya yang menjalankan amanah,</p>
+            <p>Yours sincerely,</p>
             <div class="mt-2">
               ${signatureHtml}
             </div>
@@ -1910,7 +1927,7 @@
     };
 
     // =========================================================================
-    // PANEL KETUA JURI / ADMIN: PEMETAAN, ANALISIS & TETAPAN
+    // CHIEF JUDGE / ADMIN DASHBOARD: MAPPING, ANALYTICS & SETTINGS
     // =========================================================================
     window.switchAdminTab = function(tab) {
       ['analysis', 'mapping', 'juries', 'settings'].forEach(t => {
@@ -1946,10 +1963,10 @@
       const prevProj = projFilter.value;
       const prevJury = juryFilter.value;
 
-      projFilter.innerHTML = '<option value="ALL">Semua Projek</option>' +
+      projFilter.innerHTML = '<option value="ALL">All Projects</option>' +
         state.projects.map(p => `<option value="${p.projectId}">${p.projectId} - ${p.title}</option>`).join('');
 
-      juryFilter.innerHTML = '<option value="ALL">Semua Juri</option>' +
+      juryFilter.innerHTML = '<option value="ALL">All Juries</option>' +
         state.juries.map(j => `<option value="${j.juryId}">${j.juryId} - ${j.name}</option>`).join('');
 
       if ([...projFilter.options].some(o => o.value === prevProj)) projFilter.value = prevProj;
@@ -1962,7 +1979,6 @@
       const fMode = document.getElementById('filter-mode').value;
       const fMedal = document.getElementById('filter-medal').value;
 
-      // Tapis rekod penilaian individu
       const filteredEvals = state.evaluations.filter(ev => {
         if (fProj !== 'ALL' && ev.projectId !== fProj) return false;
         if (fJury !== 'ALL' && ev.juryId !== fJury) return false;
@@ -1971,7 +1987,7 @@
         return true;
       });
 
-      // 1. Jadual Ringkasan Purata Mengikut Produk
+      // 1. Product Average Summary Table
       const summaryBody = document.getElementById('table-product-summary');
       const filteredProjects = state.projects.filter(p => {
         if (fProj !== 'ALL' && p.projectId !== fProj) return false;
@@ -1983,7 +1999,7 @@
         const projEvals = state.evaluations.filter(ev => ev.projectId === p.projectId && (fJury === 'ALL' || ev.juryId === fJury));
         const count = projEvals.length;
         const avg = count > 0 ? (projEvals.reduce((s, x) => s + x.totalScore, 0) / count).toFixed(1) : '-';
-        const avgMedal = count > 0 ? determineMedal(Number(avg)) : 'Belum Dinilai';
+        const avgMedal = count > 0 ? determineMedal(Number(avg)) : 'Not Evaluated';
 
         if (fMedal !== 'ALL' && avgMedal !== fMedal) return '';
 
@@ -2002,9 +2018,9 @@
             <td class="py-3 px-4 text-center">${getMedalBadgeHtml(avgMedal)}</td>
           </tr>
         `;
-      }).join('') || `<tr><td colspan="6" class="py-6 text-center text-slate-400">Tiada rekod produk sepadan dengan penapis.</td></tr>`;
+      }).join('') || `<tr><td colspan="6" class="py-6 text-center text-slate-400">No products match the selected filter criteria.</td></tr>`;
 
-      // 2. Jadual Penilaian Individu Oleh Juri
+      // 2. Individual Jury Evaluation Breakdown
       const indivBody = document.getElementById('table-individual-evaluations');
       indivBody.innerHTML = filteredEvals.map(ev => `
         <tr class="hover:bg-slate-50">
@@ -2019,36 +2035,35 @@
           </td>
           <td class="py-3 px-4 text-center font-extrabold text-[#0B1F3A]">${ev.totalScore} / 100</td>
           <td class="py-3 px-4 text-center">${getMedalBadgeHtml(ev.medal)}</td>
-          <td class="py-3 px-4 text-xs text-slate-500">${new Date(ev.submittedAt).toLocaleString('ms-MY')}</td>
+          <td class="py-3 px-4 text-xs text-slate-500">${new Date(ev.submittedAt).toLocaleString('en-US')}</td>
         </tr>
-      `).join('') || `<tr><td colspan="7" class="py-6 text-center text-slate-400">Tiada rekod markah ditemui bagi penapis ini.</td></tr>`;
+      `).join('') || `<tr><td colspan="7" class="py-6 text-center text-slate-400">No evaluation records match the selected filter criteria.</td></tr>`;
     };
 
     function getMedalBadgeHtml(medal) {
-      if (medal === 'Gold Medal') return `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300"><i class="fa-solid fa-medal mr-1"></i>Gold</span>`;
-      if (medal === 'Silver Medal') return `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-800 border border-slate-300"><i class="fa-solid fa-medal mr-1"></i>Silver</span>`;
-      if (medal === 'Bronze Medal') return `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800 border border-orange-300"><i class="fa-solid fa-medal mr-1"></i>Bronze</span>`;
-      if (medal === 'Sijil Penyertaan') return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">Sijil (<60)</span>`;
+      if (medal === 'Gold Medal') return `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300"><i class="fa-solid fa-medal mr-1"></i>Gold Medal</span>`;
+      if (medal === 'Silver Medal') return `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-800 border border-slate-300"><i class="fa-solid fa-medal mr-1"></i>Silver Medal</span>`;
+      if (medal === 'Bronze Medal') return `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800 border border-orange-300"><i class="fa-solid fa-medal mr-1"></i>Bronze Medal</span>`;
+      if (medal === 'Participation') return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">Participation (&lt;60)</span>`;
       return `<span class="text-xs text-slate-400 italic">${medal}</span>`;
     }
 
-    // Pemetaan Juri & Peserta
+    // Jury & Participant Mapping
     function renderMappingSection() {
       const jurySelect = document.getElementById('map-jury-select');
       const projDropdown = document.getElementById('map-project-dropdown');
       const prevSelectedJury = jurySelect.value;
 
-      jurySelect.innerHTML = '<option value="">-- Sila Pilih Juri --</option>' +
+      jurySelect.innerHTML = '<option value="">-- Select Jury --</option>' +
         state.juries.map(j => `<option value="${j.juryId}">${j.juryId} — ${j.name} (${j.mode} • ${j.expertise})</option>`).join('');
 
       if ([...jurySelect.options].some(o => o.value === prevSelectedJury)) {
         jurySelect.value = prevSelectedJury;
       }
 
-      projDropdown.innerHTML = '<option value="">-- Pilih Produk Inovasi Untuk Dipetakan --</option>' +
+      projDropdown.innerHTML = '<option value="">-- Select Innovation Product to Assign --</option>' +
         state.projects.map(p => `<option value="${p.projectId}">${p.projectId} — ${p.title} (${p.mode})</option>`).join('');
 
-      // Senarai produk berdaftar di kolum kanan
       document.getElementById('projects-list-count').textContent = state.projects.length;
       document.getElementById('admin-projects-list').innerHTML = state.projects.map(p => `
         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
@@ -2067,7 +2082,7 @@
       const juryId = document.getElementById('map-jury-select').value;
       const container = document.getElementById('mapped-projects-tags');
       if (!juryId) {
-        container.innerHTML = '<p class="text-xs text-slate-400 italic">Sila pilih juri di atas untuk melihat atau mengemas kini senarai tugasan.</p>';
+        container.innerHTML = '<p class="text-xs text-slate-400 italic">Select a jury above to view or manage assigned projects.</p>';
         return;
       }
 
@@ -2075,7 +2090,7 @@
       const assigned = jury?.assignedProjects || [];
 
       if (assigned.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-500">Tiada peserta dipetakan kepada juri ini lagi. Gunakan dropdown di atas untuk menambah.</p>';
+        container.innerHTML = '<p class="text-xs text-slate-500">No participants assigned to this jury yet. Use the dropdown above to assign projects.</p>';
         return;
       }
 
@@ -2087,9 +2102,9 @@
             <div class="truncate">
               <span class="font-mono font-bold text-[#0B1F3A] mr-1.5">${pid}</span>
               <span class="font-semibold text-slate-800">${p ? p.title : pid}</span>
-              ${isEvaluated ? '<span class="ml-1.5 text-[10px] font-bold text-emerald-600">(Telah Dinilai)</span>' : ''}
+              ${isEvaluated ? '<span class="ml-1.5 text-[10px] font-bold text-emerald-600">(Evaluated)</span>' : ''}
             </div>
-            <button type="button" onclick="removeProjectFromJury('${juryId}', '${pid}')" class="text-rose-600 hover:text-rose-800 p-1" title="Keluarkan tugasan">
+            <button type="button" onclick="removeProjectFromJury('${juryId}', '${pid}')" class="text-rose-600 hover:text-rose-800 p-1" title="Remove assignment">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>
@@ -2102,7 +2117,7 @@
       const projectId = document.getElementById('map-project-dropdown').value;
 
       if (!juryId || !projectId) {
-        showToast('Sila pilih kedua-dua Juri dan Produk daripada dropdown.', 'warning');
+        showToast('Please select both a Jury and a Project from the dropdowns.', 'warning');
         return;
       }
 
@@ -2111,24 +2126,24 @@
 
       const currentAssigned = jury.assignedProjects || [];
       if (currentAssigned.includes(projectId)) {
-        showToast(`Produk ${projectId} sudah ditugaskan kepada ${juryId}.`, 'info');
+        showToast(`Project ${projectId} is already assigned to ${juryId}.`, 'info');
         return;
       }
 
       const updated = [...currentAssigned, projectId];
       try {
-        if (db && firebaseUser) {
-          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'juries', juryId), {
+        if (db && isCloudConnected) {
+          await updateDoc(doc(db, 'iidex_juries', juryId), {
             assignedProjects: updated
           });
         } else {
           jury.assignedProjects = updated;
           loadJuryMappingSelection();
         }
-        showToast(`Berjaya memetakan ${projectId} kepada ${jury.name} (${juryId}).`, 'success');
+        showToast(`Successfully assigned ${projectId} to ${jury.name} (${juryId}).`, 'success');
       } catch (err) {
         console.error(err);
-        showToast('Gagal mengemas kini pemetaan.', 'error');
+        showToast('Failed to update project assignment.', 'error');
       }
     };
 
@@ -2138,15 +2153,15 @@
       const updated = (jury.assignedProjects || []).filter(id => id !== projectId);
 
       try {
-        if (db && firebaseUser) {
-          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'juries', juryId), {
+        if (db && isCloudConnected) {
+          await updateDoc(doc(db, 'iidex_juries', juryId), {
             assignedProjects: updated
           });
         } else {
           jury.assignedProjects = updated;
           loadJuryMappingSelection();
         }
-        showToast(`Tugasan ${projectId} dikeluarkan daripada ${juryId}.`, 'info');
+        showToast(`Removed ${projectId} from ${juryId}.`, 'info');
       } catch (err) {
         console.error(err);
       }
@@ -2161,27 +2176,27 @@
       const category = document.getElementById('new-proj-cat').value.trim();
 
       if (state.projects.some(p => p.projectId.toUpperCase() === projectId)) {
-        showToast(`Project ID ${projectId} sudah wujud dalam sistem.`, 'error');
+        showToast(`Project ID ${projectId} already exists in the system.`, 'error');
         return;
       }
 
       const newProj = { projectId, mode, title, leader, category };
       try {
-        if (db && firebaseUser) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'projects', projectId), newProj);
+        if (db && isCloudConnected) {
+          await setDoc(doc(db, 'iidex_projects', projectId), newProj);
         } else {
           state.projects.push(newProj);
           renderAdminDashboard();
         }
         e.target.reset();
-        showToast(`Produk ${projectId} berjaya ditambah ke senarai.`, 'success');
+        showToast(`Project ${projectId} added successfully.`, 'success');
       } catch (err) {
         console.error(err);
-        showToast('Gagal menambah produk baharu.', 'error');
+        showToast('Failed to add new project.', 'error');
       }
     };
 
-    // Jadual Direktori Juri untuk Rujukan Ketua Juri / Teams Sheet
+    // Jury Directory Table
     function renderJuriesDirectoryTable() {
       const tbody = document.getElementById('table-juries-directory');
       tbody.innerHTML = state.juries.map(j => {
@@ -2195,7 +2210,7 @@
             <td class="py-3 px-4 font-mono font-extrabold text-[#0B1F3A]">${j.juryId}</td>
             <td class="py-3 px-4">
               <div class="font-bold text-slate-900">${j.name}</div>
-              <div class="text-xs text-slate-500">Kepakaran: ${j.expertise}</div>
+              <div class="text-xs text-slate-500">Expertise: ${j.expertise}</div>
             </td>
             <td class="py-3 px-4 text-xs">
               <div class="font-semibold text-slate-800">${j.institution}</div>
@@ -2219,15 +2234,15 @@
       }).join('');
     }
 
-    // Tetapan Sistem (Visibility Markah, Teams Link & Surat Lantikan)
+    // System Settings (Score Visibility, Teams Sheet URL & Appointment Letter)
     function syncSettingsUI() {
       const toggle = document.getElementById('toggle-score-visibility');
       const desc = document.getElementById('visibility-status-desc');
       if (toggle) toggle.checked = Boolean(state.settings.showScoreToJury);
       if (desc) {
         desc.textContent = state.settings.showScoreToJury
-          ? 'Semasa: Markah DIPAPARKAN kepada juri selepas butang hantar ditekan.'
-          : 'Semasa: Markah DISEMBUNYIKAN (Hidden) daripada juri — hanya Ketua Juri/Teams Sheet boleh lihat.';
+          ? 'Current: Scores are VISIBLE to juries upon submission.'
+          : 'Current: Scores are HIDDEN from juries — visible only to Chief Judge / Teams Sheet.';
       }
 
       const urlInput = document.getElementById('setting-teams-url');
@@ -2245,7 +2260,7 @@
       if (state.settings.signatureDataUrl && sigImg) {
         sigImg.src = state.settings.signatureDataUrl;
         sigImg.classList.remove('hidden');
-        if (sigLabel) sigLabel.textContent = 'Tandatangan Rasmi Dimuat Naik';
+        if (sigLabel) sigLabel.textContent = 'Uploaded Official Signature Active';
       }
     }
 
@@ -2256,7 +2271,7 @@
       reader.onload = function(evt) {
         state.settings.signatureDataUrl = evt.target.result;
         syncSettingsUI();
-        showToast('Imej tandatangan dimuatkan. Klik "Simpan Tetapan Surat Lantikan" untuk mengesahkan.', 'info');
+        showToast('Signature image loaded. Click "Save Letter Settings" to apply.', 'info');
       };
       reader.readAsDataURL(file);
     };
@@ -2269,31 +2284,31 @@
 
       syncSettingsUI();
       try {
-        if (db && firebaseUser) {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'global'), state.settings);
+        if (db && isCloudConnected) {
+          await setDoc(doc(db, 'iidex_settings', 'global'), state.settings);
         }
-        showToast('Tetapan sistem iIDEX 2027 berjaya disimpan dan dikemas kini!', 'success');
+        showToast('iIDEX 2027 system settings saved to cloud!', 'success');
       } catch (err) {
         console.error(err);
-        showToast('Gagal menyimpan tetapan.', 'error');
+        showToast('Failed to save system settings.', 'error');
       }
     };
 
     window.previewAdminLetterTemplate = function() {
       const sampleJury = state.juries[0] || {
         juryId: 'JF1',
-        name: 'PROF. MADYA DR. CONTOH PANEL PENILAI',
-        department: 'Jabatan Kejuruteraan',
+        name: 'PROF. DR. SAMPLE PANEL EVALUATOR',
+        department: 'Department of Engineering',
         faculty: 'FTKM',
         institution: 'Universiti Teknikal Malaysia Melaka (UTeM)',
-        expertise: 'Inovasi Kejuruteraan',
+        expertise: 'Engineering Innovation',
         mode: 'F2F'
       };
       openAppointmentLetterModal(sampleJury);
     };
 
     // =========================================================================
-    // EKSPORT DATA CSV (SERASI MICROSOFT TEAMS SHEET / EXCEL)
+    // CSV EXPORT (COMPATIBLE WITH MICROSOFT TEAMS SHEET / EXCEL)
     // =========================================================================
     function downloadCSV(filename, rows) {
       const csvContent = rows.map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -2309,21 +2324,21 @@
     }
 
     window.exportJuriesCSV = function() {
-      const headers = ['ID Juri', 'Nama Penuh', 'Jenis', 'Institusi', 'Fakulti UTeM', 'Jabatan', 'Kepakaran', 'Emel', 'No Telefon', 'Mod Penilaian', 'Kata Laluan', 'Projek Ditugaskan'];
+      const headers = ['Jury ID', 'Full Name', 'Type', 'Institution', 'UTeM Faculty', 'Department', 'Expertise', 'Email', 'Phone', 'Mode', 'Password', 'Assigned Projects'];
       const rows = state.juries.map(j => [
         j.juryId, j.name, j.instType, j.institution, j.faculty, j.department,
         j.expertise, j.email, j.phone, j.mode, j.password, (j.assignedProjects || []).join('; ')
       ]);
-      downloadCSV('iIDEX2027_Senarai_Juri_TeamsSheet.csv', [headers, ...rows]);
-      showToast('Fail CSV Senarai Juri berjaya dimuat turun.', 'success');
+      downloadCSV('iIDEX2027_Jury_Directory_TeamsSheet.csv', [headers, ...rows]);
+      showToast('Jury Directory CSV exported successfully.', 'success');
     };
 
     window.exportEvaluationsCSV = function() {
       const headers = [
-        'Project ID', 'Tajuk Inovasi', 'ID Juri', 'Nama Juri', 'Mod',
+        'Project ID', 'Innovation Title', 'Jury ID', 'Jury Name', 'Mode',
         'C1 Novelty (10)', 'C2 Problem Solving (10)', 'C3a Market Readiness (10)', 'C3b Functionality (10)',
         'C4 Presentation (10)', 'C5a Market Potential (10)', 'C5b Market Size (10)', 'C5c Industry Partner (10)',
-        'C6 IP (10)', 'C7 Publications (10)', 'Jumlah Markah (100)', 'Kategori Pingat', 'Ulasan Juri', 'Masa Hantar'
+        'C6 IP (10)', 'C7 Publications (10)', 'Total Marks (100)', 'Medal Award', 'Jury Remarks', 'Submitted At'
       ];
       const rows = state.evaluations.map(ev => [
         ev.projectId, ev.projectTitle, ev.juryId, ev.juryName, ev.juryMode,
@@ -2331,11 +2346,11 @@
         ev.scores?.c4, ev.scores?.c5a, ev.scores?.c5b, ev.scores?.c5c,
         ev.scores?.c6, ev.scores?.c7, ev.totalScore, ev.medal, ev.remarks || '-', ev.submittedAt
       ]);
-      downloadCSV('iIDEX2027_Analisis_Markah_TeamsSheet.csv', [headers, ...rows]);
-      showToast('Fail CSV Analisis Markah berjaya dimuat turun.', 'success');
+      downloadCSV('iIDEX2027_Evaluation_Analytics_TeamsSheet.csv', [headers, ...rows]);
+      showToast('Evaluation Analytics CSV exported successfully.', 'success');
     };
 
-    // Mulakan Aplikasi
+    // Initialize Application
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
